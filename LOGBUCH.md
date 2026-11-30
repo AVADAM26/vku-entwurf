@@ -42,6 +42,12 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Schritt 2: «Nothelferkurs» führt zur Terminübersicht statt zu den Samaritern. |
 | Neues Kurzportrait Christian Wüthrich (Böbbi), von ihm geliefert, nur geglättet. |
 
+## 30. November 2026 · Dani mit Claude
+
+| Änderung |
+|---|
+| Kurzportrait Rahel Schaffner aus ihrem ausgefüllten Fragebogen. |
+
 ## 2. November 2026, abends · Dani mit Claude, nach dem Call mit den Fahrlehrer/innen
 
 Wünsche aus dem Call umgesetzt.
