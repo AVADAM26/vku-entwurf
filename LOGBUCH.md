@@ -47,6 +47,7 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Änderung |
 |---|
 | Kurzportrait Rahel Schaffner aus ihrem ausgefüllten Fragebogen. |
+| Kurzportrait Cornelia Zumbrunn aus ihrem ausgefüllten Fragebogen. |
 
 ## 2. November 2026, abends · Dani mit Claude, nach dem Call mit den Fahrlehrer/innen
 
