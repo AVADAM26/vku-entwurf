@@ -116,3 +116,9 @@ Offen aus dem gleichen Dokument: neue Texte für die Kurskarten VKU und Nothilfe
 | Änderung | Commit |
 |---|---|
 | Kurskarten VKU und Nothelfer: neue Texte aus dem Dokument der Fahrlehrer/innen. Nothelfer mit «Die Kerninhalte» und «Wichtigste Fakten» zum Aufklappen und Knopf «Anmeldung bei den Samaritern Basel». «Nothelferkurs» statt «Nothilfekurs», Blended Learning per Du. | d5ae10a |
+
+## 1. Dezember 2026 · Dani mit Claude, Sprungmarken für Rahels Seite
+
+| Änderung |
+|---|
+| Jede Lokal-Karte hat eine eigene Sprungmarke (`#lokal-gelterkinden`, `#lokal-liestal`, `#lokal-oberdorf`), damit Rahels Seite direkt zur Terminauswahl eines Lokals verlinken kann. Dazu Abstand nach oben (`scroll-margin-top`), damit die Kopfzeile die Karte nicht verdeckt. Am Aussehen ändert sich nichts. |

@@ -122,7 +122,7 @@
       }).join('');
       // Jede Karte belegt im Raster so viele Zeilen wie Foto + Kopf + Kurse. Mit Subgrid sind die Zeilen
       // in allen Karten gleich hoch, darum stehen VKU und Nothelfer überall auf derselben Höhe.
-      return '<article class="lokal" style="grid-row: span ' + (2 + kurse.length) + '">' +
+      return '<article class="lokal" id="lokal-' + esc(l.id) + '" style="grid-row: span ' + (2 + kurse.length) + '">' +
         '<div class="lokal-foto">' + kopf + '</div>' +
         '<div class="lokal-kopf"><h3 class="serif" style="margin: 0; font-size: 36px; line-height: 1">' + esc(l.name) + '</h3>' + adresse + hinweis + route + '</div>' +
         bloecke + '</article>';
