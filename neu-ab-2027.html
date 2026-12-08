@@ -114,6 +114,13 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .zurueck{display:inline-flex;align-items:center;gap:8px;min-height:44px;font-size:15px;font-weight:600;color:var(--muted);text-decoration:none}
 .zurueck:hover{color:var(--accent)}
 .zurueck span{transition:transform .2s}.zurueck:hover span{transform:translateX(-3px)}
+.kopf-name{margin-right:auto;font-family:"Montserrat","Hanken Grotesk",system-ui,sans-serif;font-weight:800;font-size:clamp(14px,1.6vw,17px);letter-spacing:-0.01em;color:var(--ink);text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.kopf-name.da{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion: reduce){.kopf-name{transition:none}}
+@media (max-width: 359px){.kopf-name{display:none}}
+.fuss{max-width:1200px;margin:0 auto;padding:40px 24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 40px}
+.fuss-logo{display:block;height:110px;width:auto}
+.site.dark .fuss-logo{background:#FFFFFF;border-radius:12px;padding:8px}
 </style>
 </head>
 <body>
@@ -123,6 +130,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 <div style="background: var(--accent); color: var(--accentInk); text-align: center; font-size: 14px; font-weight: 600; padding: 10px 16px">Entwurf zur Ansicht. Das Anmeldeformular verschickt noch keine Daten.</div>
 <header style="position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line)">
 <div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px">
+<a class="kopf-name" id="kopf-name" href="index.html" tabindex="-1">Verkehrsschule Oberbaselbiet</a>
 <nav class="nav-desk" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
 <a class="navlink" href="neu-ab-2027.html" aria-current="page" style="color: var(--ink)">Der Weg zum Führerausweis</a>
 <a class="navlink" href="index.html#kurse">Kurse</a>
@@ -237,7 +245,9 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 </section>
 
 <footer style="border-top: 1px solid var(--line)">
-<div style="max-width: 1200px; margin: 0 auto; padding: 40px 24px 28px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; font-size: 14px; color: var(--muted); text-align: right">
+<div class="fuss">
+<img class="fuss-logo" src="bilder/logo-verkehrsschule-fuss.webp" width="520" height="441" alt="Logo Verkehrsschule Oberbaselbiet" loading="lazy" decoding="async">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 14px; font-size: 14px; color: var(--muted); text-align: right; margin-left: auto">
 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 24px">
 <a href="impressum.html">Impressum</a>
 <a href="datenschutz.html">Datenschutz</a>
@@ -246,6 +256,7 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 <div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 24px">
 <span>© 2027 Verkehrsschule Oberbaselbiet</span>
 <a href="https://avadam26.github.io/avadam/" target="_blank" rel="noopener" class="credit" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 12px; color: var(--muted)">Webseite erstellt von<img class="credit-logo" src="bilder/avadam.svg" alt="AVADAM" style="height: 14px; width: auto; display: block"></a>
+</div>
 </div>
 </div>
 </footer>

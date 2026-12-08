@@ -313,6 +313,18 @@
     if (spot) spot.classList.toggle('an');
   });
 
+
+  // Name der Verkehrsschule erscheint im Kopf, sobald der grosse Titel oben aus dem Bild ist (Dani, 8. Dezember 2026).
+  var kopfName = document.getElementById('kopf-name');
+  var ersterTitel = document.querySelector('main h1, h1');
+  if (kopfName && ersterTitel && 'IntersectionObserver' in window) {
+    new IntersectionObserver(function (e) {
+      var weg = !e[0].isIntersecting && e[0].boundingClientRect.top < 0;
+      kopfName.classList.toggle('da', weg);
+      kopfName.tabIndex = weg ? 0 : -1;
+    }, { rootMargin: '-70px 0px 0px 0px' }).observe(ersterTitel);
+  } else if (kopfName) { kopfName.classList.add('da'); kopfName.tabIndex = 0; }
+
   var car = document.getElementById('topcar');
   var smoke = document.getElementById('smoke');
   var phase = 'idle';

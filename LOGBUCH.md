@@ -55,6 +55,7 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 |---|
 | Neues Logo der Verkehrsschule mit allen acht Fahrschulen (ohne Egis). Fotos beim Darüberfahren jetzt für alle acht, neu auch Dominic Imhof und Georg Schweingruber. |
 | Fusszeile auf allen vier Seiten rechtsbündig: oben die Links, darunter «© 2027 Verkehrsschule Oberbaselbiet» und «Webseite erstellt von AVADAM». |
+| Kopf: «Verkehrsschule Oberbaselbiet» erscheint links, sobald man am grossen Titel vorbeigescrollt hat. Fuss: Logo links, bündig mit dem Schriftzug im Kopf. |
 
 ## 2. November 2026, abends · Dani mit Claude, nach dem Call mit den Fahrlehrer/innen
 
