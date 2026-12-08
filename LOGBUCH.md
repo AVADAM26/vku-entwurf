@@ -56,6 +56,7 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Neues Logo der Verkehrsschule mit allen acht Fahrschulen (ohne Egis). Fotos beim Darüberfahren jetzt für alle acht, neu auch Dominic Imhof und Georg Schweingruber. |
 | Fusszeile auf allen vier Seiten rechtsbündig: oben die Links, darunter «© 2027 Verkehrsschule Oberbaselbiet» und «Webseite erstellt von AVADAM». |
 | Kopf: «Verkehrsschule Oberbaselbiet» erscheint links, sobald man am grossen Titel vorbeigescrollt hat. Fuss: Logo links, bündig mit dem Schriftzug im Kopf. |
+| Abstände gleich gemacht: Kasten «Neu seit 1. Januar 2027» oben, unten und links je 34 px bis zur Schrift, Kurskarten rundum 32–34 px, Hero oben und unten je 88 px. Logo im Fuss 115 statt 110 px hoch. |
 
 ## 2. November 2026, abends · Dani mit Claude, nach dem Call mit den Fahrlehrer/innen
 
