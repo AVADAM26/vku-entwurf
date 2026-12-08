@@ -56,6 +56,7 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Neues Logo der Verkehrsschule mit allen acht Fahrschulen (ohne Egis). Fotos beim Darüberfahren jetzt für alle acht, neu auch Dominic Imhof und Georg Schweingruber. |
 | Fusszeile auf allen vier Seiten rechtsbündig: oben die Links, darunter «© 2027 Verkehrsschule Oberbaselbiet» und «Webseite erstellt von AVADAM». |
 | Kopf: «Verkehrsschule Oberbaselbiet» erscheint links, sobald man am grossen Titel vorbeigescrollt hat. Fuss: Logo links, bündig mit dem Schriftzug im Kopf. |
+| Skripte mit Versionsnummer eingebunden (app.js?v=…), damit Browser nach Änderungen nicht die alte Datei nehmen. |
 | Schalter Hell/Dunkel als Signet: Mond im hellen, Sonne im dunklen Modus, überall inkl. Verwaltung. |
 | Login nicht mehr im Menü, nur noch in der Fusszeile aller vier Seiten und über /login (Weiterleitung zur Verwaltung). CLAUDE.md für Adi nachgeführt. |
 | CLAUDE.md: Auftrag für Adis Claude, nur noch das Login einrichten, sonst nichts ändern, Auffälliges an Adi melden. |
