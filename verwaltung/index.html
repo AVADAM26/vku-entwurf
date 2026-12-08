@@ -61,6 +61,7 @@ h1{margin:0 0 8px;font-size:clamp(36px,5vw,56px);line-height:1}
 .login{max-width:420px;margin:40px auto 0}
 .zeile-oben{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap}
 @media (max-width:600px){main{padding:28px 16px 140px}.karte,.eintrag{padding:16px}}
+.theme-btn{width:44px;min-width:44px;min-height:44px;height:44px;padding:0!important;flex:none}
 </style>
 </head>
 <body>
@@ -72,7 +73,7 @@ h1{margin:0 0 8px;font-size:clamp(36px,5vw,56px);line-height:1}
 <div class="rechts">
 <span id="wer" hidden></span>
 <a class="btn ghost klein" href="../" target="_blank" rel="noopener">Seite ansehen ↗</a>
-<button type="button" class="btn ghost klein" data-action="theme">Dunkel</button>
+<button type="button" class="btn ghost theme-btn" data-action="theme" aria-label="Dunkelmodus einschalten" title="Dunkelmodus einschalten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
 <button type="button" class="btn ghost klein" data-action="logout" hidden>Abmelden</button>
 </div>
 </div>

@@ -260,9 +260,15 @@
   });
 
   // ---------- Allgemein ----------
+  function themeIcon(b, dark) {
+    // Mond = zu dunkel wechseln, Sonne = zu hell wechseln (Dani, 8. Dezember 2026)
+    var t = dark ? 'Hellmodus einschalten' : 'Dunkelmodus einschalten';
+    b.innerHTML = dark ? '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></svg>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>';
+    b.setAttribute('aria-label', t); b.title = t;
+  }
   function setTheme(dark) {
     site.classList.toggle('dark', dark);
-    document.querySelectorAll('[data-action="theme"]').forEach(function (b) { b.textContent = dark ? 'Hell' : 'Dunkel'; });
+    document.querySelectorAll('[data-action="theme"]').forEach(function (b) { themeIcon(b, dark); });
     try { localStorage.setItem('vku-theme', dark ? 'dark' : 'light'); } catch (e) {}
   }
   try { if (localStorage.getItem('vku-theme') === 'dark') setTheme(true); } catch (e) {}
