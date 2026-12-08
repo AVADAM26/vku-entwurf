@@ -49,6 +49,12 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Kurzportrait Rahel Schaffner aus ihrem ausgefüllten Fragebogen. |
 | Kurzportrait Cornelia Zumbrunn aus ihrem ausgefüllten Fragebogen. |
 
+## 8. Dezember 2026 · Dani mit Claude
+
+| Änderung |
+|---|
+| Neues Logo der Verkehrsschule mit allen acht Fahrschulen (ohne Egis). Fotos beim Darüberfahren jetzt für alle acht, neu auch Dominic Imhof und Georg Schweingruber. |
+
 ## 2. November 2026, abends · Dani mit Claude, nach dem Call mit den Fahrlehrer/innen
 
 Wünsche aus dem Call umgesetzt.
