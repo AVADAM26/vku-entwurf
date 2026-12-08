@@ -6,6 +6,14 @@ Diese Datei zuerst lesen, bevor am Projekt gearbeitet wird. Sie erklärt, was di
 
 **Nichts verändern, ohne es vorher mit Dani (Daniel Muccio) oder Adi (Adrian von Arb) abzusprechen.** Das gilt für Texte, Design, Funktionen, Dateien und Einstellungen, auch für kleine Korrekturen. Zuerst vorschlagen und erklären, was du ändern willst und warum, dann auf ein Ja warten. Die Seite ist mit den Fahrlehrern abgestimmt, viele Details sind bewusst so, wie sie sind.
 
+## Auftrag für Adis Claude: nur das Login (Dani, 8. Dezember 2026)
+
+Die Seite ist fertig und mit den Fahrlehrer/innen abgestimmt. Adi richtet bei der Allware AG nur noch das Login der Verwaltung ein: `benutzer.php` und `konfig.php` auf dem Server, Schreibrecht auf `daten/`, Login testen, danach `passwort.php` löschen. Logins für Dominic Imhof, Roger Schreiber und Christian Wüthrich. Anmeldungen gehen an anmeldung@verkehrsschule-oberbaselbiet.ch, mit Weiterleitung an Dominic, Christian und Roger Schreiber.
+
+- **Nur das Login anfassen.** Nichts verbessern, nichts aufräumen, nichts umbauen, keine Texte, kein Design, keine anderen Dateien. Auch keine kleinen Korrekturen.
+- **Wenn dir etwas auffällt, das nicht stimmt:** nicht selbst ändern, sondern Adi melden. Adi gibt es an Dani weiter, Dani entscheidet.
+- Muss für das Login doch etwas ausserhalb von `verwaltung/` geändert werden, zuerst Adi fragen und auf ein Ja von Dani warten.
+
 ## Worum es geht
 
 Gemeinsame Webseite von acht Fahrlehrerinnen und Fahrlehrern (auf der Seite «Fahrlehrer/innen») aus dem Oberbaselbiet. Sie bieten zusammen den Verkehrskundeunterricht (VKU), den Nothelferkurs und Theorie an, führen ihre Fahrschulen aber selbstständig. Auf der Seite wählt man ein Lokal, sucht sich einen Termin aus und meldet sich online an.
