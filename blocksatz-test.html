@@ -1,0 +1,372 @@
+<!doctype html>
+<html lang="de-CH">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>TEST Blocksatz · Verkehrsschule Oberbaselbiet · Entwurf</title>
+<link rel="stylesheet" href="schriften/schriften.css">
+<style>
+body{margin:0}
+[hidden]{display:none !important}
+.site{--bg:#FBFAF7;--surface:#FFFFFF;--line:#E6E2DA;--ink:#17171A;--muted:#5C5A57;--accent:#0055A4;--accentInk:#FFFFFF;--soft:#F3F0E9;
+  background:var(--bg);color:var(--ink);font-family:"Hanken Grotesk",system-ui,sans-serif;transition:background .3s,color .3s}
+.site.dark{--bg:#0F1012;--surface:#181A1D;--line:#2A2D31;--ink:#F2F1EE;--muted:#A8A6A1;--accent:#2F6BC8;--accentInk:#FFFFFF;--soft:#1D2024}
+a{color:var(--ink)}a:hover{color:var(--muted)}
+/* Titel ohne Serifen (Wunsch der Fahrlehrer/innen, 2. November 2026). Drei Titel zeigen je eine Schrift zur Auswahl. */
+.serif{font-family:"Montserrat","Hanken Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em}
+.t-haupt{font-family:"Montserrat","Hanken Grotesk",system-ui,sans-serif;font-weight:800;letter-spacing:-0.025em}
+.t-kurs{font-family:"Montserrat","Hanken Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em}
+.t-lokale{font-family:"Montserrat","Hanken Grotesk",system-ui,sans-serif;font-weight:700;letter-spacing:-0.02em}
+input{font:inherit;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 16px;min-height:48px;box-sizing:border-box;width:100%}
+input:focus{outline:2px solid var(--accent);outline-offset:1px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:0 24px;border-radius:999px;border:none;background:var(--accent);color:var(--accentInk);font:inherit;font-weight:600;cursor:pointer;text-decoration:none}
+.btn:hover{color:var(--accentInk);opacity:.88}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--ink)}
+.slot{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.pick{background:transparent;border:1px solid var(--line);border-radius:999px;color:var(--ink);font:inherit;font-size:14px;font-weight:600;padding:0 16px;min-height:44px;cursor:pointer;white-space:nowrap}
+.pick:hover{background:var(--accent);color:var(--accentInk);border-color:var(--accent)}
+.navlink{text-decoration:none;font-size:15px;color:var(--muted)}
+.navlink:hover{color:var(--ink)}
+.credit{opacity:.6;transition:opacity .2s}.credit:hover{opacity:1}
+.site.dark .credit-logo{filter:brightness(0) invert(1)}
+.topcar{position:fixed;right:20px;bottom:20px;z-index:50;width:56px;height:72px;padding:0;border:none;background:transparent;cursor:pointer;opacity:0;pointer-events:none;transition:opacity .3s;filter:drop-shadow(0 6px 10px rgba(0,0,0,.22))}
+.topcar.show{opacity:1;pointer-events:auto}
+.topcar.show:hover{transform:translateY(-4px);transition:opacity .3s,transform .2s}
+.topcar.drive{opacity:0;pointer-events:none;transform:translateY(-110vh);transition:transform .9s cubic-bezier(.55,0,.8,.2),opacity .25s .7s}
+.smoke{position:fixed;right:20px;bottom:12px;width:56px;height:40px;z-index:49;pointer-events:none;opacity:1;transition:opacity .6s}
+.smoke span{position:absolute;bottom:0;width:22px;height:22px;border-radius:50%;background:rgba(150,150,150,.8);opacity:0}
+.smoke.on span{animation:puff .9s ease-out infinite}
+.smoke.fade{opacity:0}
+@keyframes puff{0%{transform:translate(0,0) scale(.3);opacity:.9}100%{transform:translate(var(--dx),22px) scale(2.4);opacity:0}}
+.topcar.burn{opacity:1;animation:shake .07s linear infinite}
+@keyframes shake{0%{transform:translate(0,0) rotate(0)}25%{transform:translate(-1.5px,1px) rotate(-2deg)}50%{transform:translate(1.5px,0) rotate(2deg)}75%{transform:translate(-1px,-1px) rotate(-1deg)}100%{transform:translate(0,0) rotate(0)}}
+.topcar:focus-visible{outline:2px solid var(--accent);outline-offset:4px;border-radius:8px}
+.ph{background:var(--accent);color:var(--accentInk);padding:0 4px;border-radius:4px}
+.lokale-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:24px}
+.lokal{scroll-margin-top:88px;background:var(--surface);border:1px solid var(--line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;row-gap:24px}
+.lokal>*{padding:0 28px}
+.lokal>.lokal-foto{padding:0}
+.lokal>.lokal-kopf{padding-top:28px;display:flex;flex-direction:column;align-items:flex-start}
+.lokal-kopf .route{margin-top:auto;padding-top:10px}
+.lokal>.lokal-kurs:last-child{padding-bottom:28px}
+@supports (grid-template-rows: subgrid){
+  .lokal{display:grid;grid-template-rows:subgrid}
+}
+.frei{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.frei i{display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:6px;vertical-align:1px;background:var(--gruen)}
+.frei-knapp{color:var(--ink)}.frei-knapp i{background:var(--gelb)}
+.frei-letzter{color:var(--rot);font-weight:600}.frei-letzter i{background:var(--rot)}
+.site{--gruen:#2E8B57;--gelb:#F2B807;--rot:#B42318}.site.dark{--gruen:#5BD08A;--rot:#F97066}
+.team-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px}
+@media (max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:600px){.team-grid{grid-template-columns:1fr}}
+.faq{border-top:1px solid var(--line)}
+.faq:last-child{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:22px 0;min-height:44px;font-size:19px;font-weight:600}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:28px;font-weight:400;line-height:1;color:var(--muted);transition:transform .2s}
+.faq[open] summary::after{transform:rotate(45deg)}
+.faq p{margin:0 0 22px;font-size:17px;line-height:1.65;color:var(--muted);max-width:62ch}
+.kurs-info summary{padding:16px 0;font-size:17px}
+.kurs-info p{font-size:15px;margin:0 0 12px}
+.kurs-info ul{margin:0 0 16px;padding-left:18px;font-size:15px;line-height:1.6;color:var(--muted)}
+.kurs-info li{margin-bottom:6px}
+.kurs-info strong{color:var(--ink);font-weight:600}
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-areas:"text img" "btns .";column-gap:56px;row-gap:36px}
+.hero-text{grid-area:text}.hero-img{grid-area:img;min-height:400px;position:relative}.hero-img > img{position:absolute;inset:0}
+.logo-karte{position:absolute;inset:0;background:#FFFFFF;border:1px solid var(--line);border-radius:20px;padding:14px;display:flex;align-items:center;justify-content:center;container-type:size}
+.logo-bild{position:relative;width:min(100cqw,calc(100cqh * 1600 / 1357));aspect-ratio:1600/1357}
+.logo-bild > img{display:block;width:100%;height:100%}
+.spot{position:absolute;padding:0;margin:0;border:0;background:transparent;cursor:pointer;border-radius:12px}
+.spot:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pop{position:absolute;left:50%;top:50%;z-index:3;display:flex;flex-direction:column;align-items:center;gap:6px;padding:8px 10px 8px;background:#FFFFFF;color:#1B1F27;border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.22);font-size:13px;font-weight:700;white-space:nowrap;pointer-events:none;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .18s ease,transform .18s ease}
+.pop img{width:106px;height:106px;border-radius:50%;object-fit:cover;display:block}
+.spot:hover .pop,.spot:focus-visible .pop,.spot.an .pop{opacity:1;transform:translate(-50%,-50%) scale(1)}
+@media (prefers-reduced-motion: reduce){.pop{transition:none}}.hero-btns{grid-area:btns}
+@media (max-width: 860px){.hero{grid-template-columns:minmax(0,1fr);grid-template-areas:"text" "img" "btns";row-gap:28px}.hero-img{aspect-ratio:10/9;min-height:0}}
+.menu-btn{display:none;align-items:center;gap:8px;min-height:44px;padding:0 14px;margin-left:auto;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--ink);font:inherit;font-size:15px;font-weight:600;cursor:pointer}
+.menu-mob{display:none}
+@media (max-width: 760px){.nav-desk{display:none !important}.menu-btn{display:inline-flex}.menu-mob{display:flex;flex-direction:column;padding:4px 24px 16px;border-top:1px solid var(--line)}.menu-mob a{display:flex;align-items:center;min-height:52px;font-size:18px;font-weight:600;text-decoration:none;color:var(--ink);border-bottom:1px solid var(--line)}.menu-mob .btn{margin-top:16px;align-self:flex-start}}
+.kopf-name{margin-right:auto;font-family:"Montserrat","Hanken Grotesk",system-ui,sans-serif;font-weight:800;font-size:clamp(14px,1.6vw,17px);letter-spacing:-0.01em;color:var(--ink);text-decoration:none;white-space:nowrap;opacity:0;visibility:hidden;transform:translateY(6px);transition:opacity .25s ease,transform .25s ease,visibility .25s}
+.kopf-name.da{opacity:1;visibility:visible;transform:none}
+@media (prefers-reduced-motion: reduce){.kopf-name{transition:none}}
+@media (max-width: 359px){.kopf-name{display:none}}
+.fuss{max-width:1200px;margin:0 auto;padding:40px 24px 28px;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:28px 40px}
+.fuss-logo{display:block;height:115px;width:auto}
+.site.dark .fuss-logo{background:#FFFFFF;border-radius:12px;padding:8px}
+.theme-btn{width:44px;min-width:44px;min-height:44px;height:44px;padding:0!important;flex:none}
+
+/* TESTSEITE Blocksatz (Wunsch Christian Wüthrich, 15.12.2026), nicht verlinkt */
+p, li, dd, .faq p, details p { text-align: justify; -webkit-hyphens: auto; hyphens: auto; hyphenate-limit-chars: 6 3 3; }
+.blocksatz-hinweis{position:relative;hyphens:none!important;z-index:999;background:#B45309;color:#fff;text-align:center!important;font:600 14px/1.4 system-ui,sans-serif;padding:8px 16px;margin:0}
+</style>
+</head>
+<body>
+<p class="blocksatz-hinweis">Testseite Blocksatz, nur zum Vergleichen. Die richtige Seite bleibt unverändert.</p>
+<div id="seitenanfang" class="site" style="min-height: 100vh">
+
+
+<div style="background: var(--accent); color: var(--accentInk); text-align: center; font-size: 14px; font-weight: 600; padding: 10px 16px">Entwurf zur Ansicht. Das Anmeldeformular verschickt noch keine Daten.</div>
+<header style="position: sticky; top: 0; z-index: 10; background: var(--bg); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 14px 24px; display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-end; gap: 16px">
+<a class="kopf-name" id="kopf-name" href="index.html" tabindex="-1">Verkehrsschule Oberbaselbiet</a>
+<nav class="nav-desk" style="display: flex; flex-wrap: wrap; align-items: center; gap: 24px">
+<a class="navlink" href="neu-ab-2027.html">Der Weg zum Führerausweis</a>
+<a class="navlink" href="#kurse">Kurse</a>
+<a class="navlink" href="#lokale">Lokale</a>
+<a class="navlink" href="#team">Fahrlehrer/innen</a>
+<a class="navlink" href="#faq">FAQ</a>
+<a class="navlink" href="#anmeldung">Anmeldung</a>
+<button type="button" class="btn ghost theme-btn" data-action="theme" aria-label="Dunkelmodus einschalten" title="Dunkelmodus einschalten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</nav>
+<button type="button" class="menu-btn" data-action="menu" aria-expanded="false" aria-controls="menu-mob"><span class="ico-open"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"></path></svg></span><span class="ico-close" hidden><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"></path></svg></span><span class="menu-label">Menü</span></button>
+</div>
+<div class="menu-mob" id="menu-mob" hidden>
+<a href="neu-ab-2027.html" data-close-menu>Der Weg zum Führerausweis</a>
+<a href="#kurse" data-close-menu>Kurse</a>
+<a href="#lokale" data-close-menu>Lokale</a>
+<a href="#team" data-close-menu>Fahrlehrer/innen</a>
+<a href="#faq" data-close-menu>FAQ</a>
+<a href="#anmeldung" data-close-menu>Anmeldung</a>
+<button type="button" class="btn ghost theme-btn" data-action="theme" aria-label="Dunkelmodus einschalten" title="Dunkelmodus einschalten"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg></button>
+</div>
+</header>
+
+<section id="top" style="max-width: 1200px; margin: 0 auto; padding: 88px 24px 88px">
+<div class="hero">
+<div class="hero-text">
+<p style="margin: 0 0 20px; font-size: 14px; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted)"><span style="white-space: nowrap"><span data-anzahl="fahrlehrer">8</span> Fahrlehrer/innen</span> · <span style="white-space: nowrap"><span data-anzahl="lokale">3</span> Lokale</span> · <span style="white-space: nowrap">1 Anmeldung</span></p>
+<h1 class="t-haupt" style="margin: 0; font-size: clamp(40px, 5.6vw, 76px); line-height: 1.02">Verkehrsschule Oberbaselbiet</h1>
+<p style="margin: 28px 0 0; font-size: 20px; line-height: 1.5; color: var(--muted); max-width: 46ch">Wähle dein Lokal, suche dir einen Termin aus und melde dich direkt online an. Einfacher geht’s nicht.</p>
+</div>
+<div class="hero-img">
+<!-- Logo der Verkehrsschule (von den Fahrlehrer/innen, 10. November 2026). Über einem Fahrschul-Logo erscheint das Foto der Person. -->
+<div class="logo-karte">
+<div class="logo-bild">
+<img src="bilder/logo-verkehrsschule.webp" width="1600" height="1357" alt="Logo Verkehrsschule Oberbaselbiet mit den Logos der acht Fahrschulen" fetchpriority="high">
+<button type="button" class="spot" style="left: 32%; top: 1.5%; width: 30%; height: 19%" aria-label="Roger Schreiber"><span class="pop"><img src="bilder/roger-schreiber.jpg" alt="" loading="lazy" decoding="async" style="object-position: 50% 30%"><span>Roger Schreiber</span></span></button>
+<button type="button" class="spot" style="left: 65%; top: 15.5%; width: 27%; height: 15%" aria-label="Christian Wüthrich"><span class="pop"><img src="bilder/christian-wuethrich.jpg" alt="" loading="lazy" decoding="async" style="object-position: 64% 30%"><span>Christian Wüthrich</span></span></button>
+<button type="button" class="spot" style="left: 2%; top: 20%; width: 31%; height: 8%" aria-label="Georg Schweingruber"><span class="pop"><img src="bilder/georg-schweingruber.jpg" alt="" loading="lazy" decoding="async" style="object-position: 60% 30%"><span>Georg Schweingruber</span></span></button>
+<button type="button" class="spot" style="left: 0.5%; top: 32.5%; width: 24%; height: 22%" aria-label="Thomas Stuck"><span class="pop"><img src="bilder/thomas-stuck.jpg" alt="" loading="lazy" decoding="async" style="object-position: 76% 20%"><span>Thomas Stuck</span></span></button>
+<button type="button" class="spot" style="left: 69%; top: 48%; width: 30%; height: 10%" aria-label="Cornelia Zumbrunn"><span class="pop"><img src="bilder/cornelia-zumbrunn.jpg" alt="" loading="lazy" decoding="async" style="object-position: 52% 50%"><span>Cornelia Zumbrunn</span></span></button>
+<button type="button" class="spot" style="left: 66%; top: 65.5%; width: 29.5%; height: 8%" aria-label="Dominic Imhof"><span class="pop"><img src="bilder/dominic-imhof.jpg" alt="" loading="lazy" decoding="async" style="object-position: 50% 30%"><span>Dominic Imhof</span></span></button>
+<button type="button" class="spot" style="left: 7%; top: 68%; width: 32%; height: 18%" aria-label="Ken Klauser"><span class="pop"><img src="bilder/ken-klauser.jpg" alt="" loading="lazy" decoding="async" style="object-position: 50% 20%"><span>Ken Klauser</span></span></button>
+<button type="button" class="spot" style="left: 40.5%; top: 78%; width: 29%; height: 18%" aria-label="Rahel Schaffner"><span class="pop"><img src="bilder/rahel-schaffner.jpg" alt="" loading="lazy" decoding="async" style="object-position: 40% 50%"><span>Rahel Schaffner</span></span></button>
+</div>
+</div>
+</div>
+<div class="hero-btns" style="display: flex; flex-wrap: wrap; gap: 12px">
+<a class="btn" href="#lokale">Termine ansehen</a>
+<a class="btn ghost" href="#team">Unsere Fahrlehrer/innen</a>
+</div>
+</div>
+</section>
+
+<section id="kurse" style="background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 72px 24px 0">
+<div class="neu-2027" style="background: var(--surface); border: 2px solid var(--accent); border-radius: 20px; padding: 32px 32px 27px; min-width: 0">
+<p style="margin: 0 0 12px"><span style="display: inline-block; background: var(--accent); color: var(--accentInk); font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; padding: 4px 10px; border-radius: 999px">Neu seit 1. Januar 2027</span></p>
+<p style="margin: 0 0 20px; line-height: 1.6; color: var(--muted)">Den Verkehrskundeunterricht (VKU) machst du neu vor der Theorieprüfung, also bevor du den Lernfahrausweis bekommst. Der Besuch des VKU ist Voraussetzung für die Anmeldung zur Theorieprüfung. So kann das im Kurs erworbene Wissen bereits ab der ersten Lernfahrt umgesetzt werden. Mit diesen Anpassungen will der Bundesrat die Verkehrssicherheit weiter erhöhen.</p>
+<a class="btn" href="neu-ab-2027.html">Mehr Informationen</a>
+<p style="margin: 36px 0 6px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Quellen</p>
+<ul style="margin: 0; padding-left: 18px; font-size: 14px; line-height: 1.7; color: var(--muted); overflow-wrap: anywhere">
+<li><a href="https://www.astra.admin.ch/de/newnsb/JI77FXMhV4_vvTYaZagW0" target="_blank" rel="noopener">Bundesamt für Strassen ASTRA, Medienmitteilung vom 19. Dezember 2025</a></li>
+<li><a href="https://www.sg.ch/verkehr/strassenverkehr/lernfahrausweise/theoriepruefung/neuerungen-fahrausbildung-2027.html" target="_blank" rel="noopener">Kanton St. Gallen, Neuerungen in der Fahrausbildung 2027, gilt auch für die Kantone BL, BS, AG und SO</a></li>
+</ul>
+</div>
+</div>
+<div style="max-width: 1200px; margin: 0 auto; padding: 24px 24px 72px; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 24px">
+<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px 32px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Kurs</p>
+<h2 class="t-kurs" style="margin: 8px 0 12px; font-size: clamp(26px, 6.4vw, 34px); line-height: 1.1; hyphens: auto; overflow-wrap: break-word">Verkehrskunde&shy;unterricht</h2>
+<p style="margin: 0 0 24px; line-height: 1.6; color: var(--muted)">Der Verkehrskundeunterricht (VKU) ist ein staatlich vorgeschriebener Theoriekurs, der angehende Auto- und Motorradfahrende optimal auf die Praxis im Strassenverkehr vorbereiten soll. Er dient dazu, den Verkehrssinn zu schärfen, Gefahren frühzeitig zu erkennen und eine defensive, verantwortungsbewusste Fahrweise zu fördern. Der Kurs dauert 8 Stunden und ist auf 4 Abende verteilt. Die Kursbestätigung ist unbeschränkt gültig!</p>
+<p style="margin: 0; font-size: 28px; font-weight: 700" data-preis="vku">CHF XX.XX</p>
+</div>
+<div style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 28px 32px 32px">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Kurs</p>
+<h2 class="t-kurs" style="margin: 8px 0 12px; font-size: clamp(26px, 6.4vw, 34px); line-height: 1.1; hyphens: auto; overflow-wrap: break-word">Nothelferkurs</h2>
+<p style="margin: 0 0 16px; line-height: 1.6; color: var(--muted)">Der Nothelferkurs ist ein gesetzlich vorgeschriebener, 10-stündiger Kurs in lebensrettenden Sofortmassnahmen. Er vermittelt das theoretische und praktische Grundwissen, um bei Verkehrsunfällen oder medizinischen Notfällen im Alltag rasch und richtig Erste Hilfe zu leisten. Den Kurs musst du gemacht haben, damit du überhaupt zur Theorieprüfung zugelassen wirst.</p>
+<div style="margin: 0 0 24px">
+<details class="faq kurs-info"><summary>Die Kerninhalte</summary>
+<p>Der Kurs ist stark praxisorientiert und deckt diese Schwerpunkte ab:</p>
+<ul>
+<li><strong>Verhalten bei Unfällen:</strong> Unfallstelle absichern, den Überblick behalten und auf den Eigenschutz achten.</li>
+<li><strong>Alarmierung:</strong> Notruf richtig absetzen (Sanität 144, Polizei 117, Feuerwehr 118) und Notruf-Apps nutzen.</li>
+<li><strong>Lebensrettende Sofortmassnahmen:</strong> Bewusstlose richtig lagern (stabile Seitenlage) und starke Blutungen stillen.</li>
+<li><strong>Reanimation (BLS-AED):</strong> Herz-Lungen-Wiederbelebung (Herzdruckmassage und Beatmung) und der sichere Einsatz eines automatisierten Defibrillators (AED).</li>
+</ul>
+</details>
+<details class="faq kurs-info"><summary>Wichtigste Fakten</summary>
+<ul>
+<li><strong>Dauer:</strong> Insgesamt 10 Stunden, oft aufgeteilt auf ein Wochenende oder zwei bis drei Abende.</li>
+<li><strong>Preis:</strong> <span data-preis="nothelfer">CHF XX.XX</span> inklusive Ausweis.</li>
+<li><strong>Gültigkeit:</strong> Die Bescheinigung ist in der Schweiz 6 Jahre gültig.</li>
+<li><strong>Prüfung:</strong> Es gibt keine Abschlussprüfung. Wenn du bei allen Lektionen aktiv mitmachst, bekommst du die Bestätigung.</li>
+</ul>
+<p><strong>Variante Blended Learning oder E-Learning:</strong> Statt im herkömmlichen Nothelferkurs kannst du den gleichen Inhalt auch in zwei Teilen lernen. Zuerst die Theorie im Selbststudium, danach den Praxisteil mit Fallbeispielen bei einem Samariterverein deiner Wahl.</p>
+</details>
+</div>
+<p style="margin: 0; font-size: 28px; font-weight: 700" data-preis="nothelfer">CHF XX.XX</p>
+<p style="margin: 4px 0 20px; font-size: 15px; color: var(--muted)">inklusive Ausweis</p>
+<a class="btn" style="text-align: center; padding: 10px 24px; line-height: 1.3" href="https://www.samariter-basel.ch/de/nothilfekurs-blended-learning" target="_blank" rel="noopener">Anmeldung bei den Samaritern Basel</a>
+</div>
+</div>
+</section>
+
+<section id="lokale" style="max-width: 1200px; margin: 0 auto; padding: 96px 24px 72px">
+<div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; margin-bottom: 40px">
+<h2 class="t-lokale" style="margin: 0; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Drei Lokale. Alle Termine.</h2>
+<p style="margin: 0; font-size: 14px; color: var(--muted)">Beispieltermine für den Entwurf</p>
+</div>
+<div id="lokale-liste" class="lokale-grid"></div>
+<noscript><p style="margin: 0; color: var(--muted)">Bitte JavaScript einschalten, um die Lokale und Termine zu sehen.</p></noscript>
+</section>
+
+<section id="team" style="background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
+<h2 class="serif" style="margin: 0 0 12px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Deine Fahrlehrer/innen.</h2>
+<p style="margin: 0 0 48px; font-size: 18px; color: var(--muted); max-width: 52ch"><span data-anzahl="fahrlehrer-wort">Acht</span> Fahrlehrer/innen aus der Region, ein gemeinsames Kursangebot.</p>
+<div class="team-grid" id="team-grid"></div>
+</div>
+</section>
+
+<section id="anmeldung" style="max-width: 760px; margin: 0 auto; padding: 96px 24px">
+<h2 class="serif" style="margin: 0 0 12px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Anmeldung.</h2>
+<form id="formular" novalidate>
+<div style="display: flex; flex-direction: column; gap: 20px">
+<div style="background: var(--soft); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 16px">
+<div style="flex: 1 1 240px; min-width: 0">
+<p style="margin: 0; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Gewählter Kurs</p>
+<p style="margin: 6px 0 0; font-size: 18px; font-weight: 600"><span id="gewaehlt">Bitte oben bei einem Lokal einen Termin wählen</span></p>
+</div>
+<button type="button" class="btn" id="zu-terminen" data-action="lokale">Zu den Terminen ↑</button>
+<button type="button" id="aendern" data-action="lokale" hidden style="background: transparent; border: none; padding: 0 4px; min-height: 44px; font: inherit; font-size: 15px; font-weight: 600; color: var(--ink); text-decoration: underline; text-underline-offset: 3px; cursor: pointer">Ändern</button>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Vorname<input type="text" name="vorname" autocomplete="given-name" required></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Name<input type="text" name="name" autocomplete="family-name" required></label>
+</div>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Strasse und Nr.<input type="text" name="strasse" autocomplete="street-address" required></label>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">PLZ<input type="text" name="plz" inputmode="numeric" autocomplete="postal-code" required></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Ort<input type="text" name="ort" autocomplete="address-level2" required></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; align-items: end">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600"><span style="display: flex; flex-direction: column; gap: 2px">FABER-PIN<span style="font-size: 13px; font-weight: 400; color: var(--muted)">Die PIN, die du vom Strassenverkehrsamt bekommen hast</span></span><input type="text" name="faber" required></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Geburtsdatum<input type="date" name="geburtsdatum" autocomplete="bday" required></label>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px">
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">E-Mail<input type="email" name="email" autocomplete="email" inputmode="email" required></label>
+<label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600">Telefon<input type="tel" name="telefon" autocomplete="tel" required></label>
+</div>
+<div aria-hidden="true" style="position: absolute; left: -10000px; width: 1px; height: 1px; overflow: hidden"><label>Bitte leer lassen<input type="text" name="website" tabindex="-1" autocomplete="off" id="hp"></label></div>
+<label style="display: flex; gap: 12px; align-items: flex-start; font-size: 15px; line-height: 1.5; color: var(--muted)"><input type="checkbox" name="einverstanden" required style="width: 22px; min-height: 22px; height: 22px; margin-top: 2px; flex-shrink: 0"><span>Ich habe die <a href="datenschutz.html">Datenschutzerklärung</a> gelesen und bin einverstanden, dass meine Angaben für die Kursorganisation verwendet werden.</span></label>
+<p id="formular-fehler" hidden role="alert" style="margin: 0; font-size: 15px; font-weight: 600; color: #B42318"></p>
+<button type="submit" class="btn" style="align-self: flex-start" data-action="send">Verbindlich anmelden</button>
+</div>
+</form>
+<div id="danke" hidden>
+<div style="background: var(--soft); border: 1px solid var(--line); border-radius: 20px; padding: 32px">
+<p class="serif" style="margin: 0; font-size: 36px">Danke, das hat geklappt.</p>
+<p style="margin: 12px 0 0; line-height: 1.6; color: var(--muted)">Du bekommst gleich eine Bestätigung per E-Mail. Wir sehen uns im Kurs.</p>
+<button type="button" class="btn ghost" style="margin-top: 20px" data-action="reset">Weitere Anmeldung</button>
+</div>
+</div>
+</section>
+
+<section id="faq" style="background: var(--soft); border-top: 1px solid var(--line)">
+<div style="max-width: 860px; margin: 0 auto; padding: 96px 24px">
+<h2 class="serif" style="margin: 0 0 40px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Häufige Fragen.</h2>
+<h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Der Weg zum Führerausweis</h3>
+<div>
+<details class="faq"><summary>Wie läuft der Weg zum Führerausweis ab?</summary><p>Du gehst diese Schritte der Reihe nach:</p>
+<ol style="margin: 0 0 16px; padding-left: 22px; font-size: 17px; line-height: 1.65; color: var(--muted); max-width: 62ch">
+<li>Du reichst beim Strassenverkehrsamt das Gesuch um den Lernfahrausweis ein und bekommst deine FABER-PIN.</li>
+<li>Du machst den Nothelferkurs, den Sehtest und den VKU und hast ein Passfoto bereit. Danach bekommst du die Bewilligung für die Theorieprüfung.</li>
+<li>Du bestehst die Theorieprüfung und bekommst den Lernfahrausweis.</li>
+<li>Du nimmst Fahrstunden und sammelst Fahrpraxis.</li>
+<li>Du bestehst die praktische Führerprüfung und bekommst den Führerausweis auf Probe.</li>
+<li>Du fährst drei Jahre auf Probe und besuchst im ersten Jahr den WAB-Kurs.</li>
+<li>Du bekommst den definitiven Führerausweis.</li>
+</ol>
+<p>Je nach Kanton brauchst du einzelne Nachweise wie Nothelferkurs, Sehtest oder Passfoto schon beim Gesuch.</p></details>
+<details class="faq"><summary>Ab wann bekomme ich den Lernfahrausweis?</summary><p>Den Lernfahrausweis fürs Auto (Kategorie B) gibt es ab 17 Jahren, fürs Motorrad A1 ab 15 beziehungsweise 16 und für die Kategorie A ab 18 Jahren. Das Gesuch kannst du schon einen Monat vor dem Mindestalter einreichen. Zur Theorieprüfung kannst du dich in Baselland vier Wochen vor dem Mindestalter anmelden. Losfahren darfst du aber erst, wenn du das Mindestalter erreicht hast.</p></details>
+<details class="faq"><summary>Was ist die FABER-PIN und wo finde ich sie?</summary><p>Die FABER-PIN ist deine persönliche Nummer im Fahrberechtigungsregister. Du musst sie nicht extra beantragen. Du bekommst sie vom Strassenverkehrsamt, sobald du das Gesuch um den Lernfahrausweis eingereicht hast, und sie steht auch auf deinem Lernfahrausweis. Mit ihr werden auch dein Nothelferkurs und dein Sehtest digital erfasst. Wir brauchen sie bei der Anmeldung, um deinen Kursbesuch zu erfassen.</p></details>
+<details class="faq"><summary>Wann muss ich den Nothelferkurs machen?</summary><p>Den Nothelferkurs brauchst du ganz am Anfang, für den Lernfahrausweis. Du reichst zuerst das Gesuch ein und bekommst deine FABER-PIN, damit wird der Nothelferkurs digital erfasst. Der Kurs dauert 10 Stunden inklusive Pausen und ist auf mindestens zwei Tage verteilt. Die Bescheinigung ist 6 Jahre gültig. <span class="ph">[Ab welchem Alter ihr Teilnehmende aufnehmt, bitte ergänzen]</span></p></details>
+</div>
+<h3 style="margin: 48px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Der VKU</h3>
+<div>
+<details class="faq"><summary>Was ist der Verkehrskundeunterricht (VKU)?</summary><p>Im VKU lernst du, Gefahren im Strassenverkehr früh zu erkennen und richtig zu reagieren. Der Kurs dauert 8 Lektionen, aufgeteilt auf 4 Abende à 2 Lektionen. Im Kurs lernst du auch, wie du sicher mit Fahrassistenz- und Automatisierungssystemen umgehst. Die Kursbestätigung brauchst du für die Anmeldung zur Theorieprüfung.</p></details>
+<details class="faq"><summary>Was brauche ich, um den VKU zu besuchen?</summary><p>Du besuchst den VKU vor der Theorieprüfung, also bevor du den Lernfahrausweis hast. Du darfst ihn frühestens sechs Monate vor dem Mindestalter für den Lernfahrausweis machen, fürs Auto (Kategorie B) also ab 16½ Jahren, für das Motorrad A1 ab 14½ beziehungsweise 15½ Jahren und für die Kategorie A ab 17½ Jahren.</p></details>
+<details class="faq"><summary>Muss ich den VKU besuchen, wenn ich schon einen Führerausweis habe?</summary><p>Nein. Wenn du bereits einen Führerausweis der Kategorie A, A1, B oder B1 hast, musst du den VKU nicht nochmals besuchen.</p></details>
+<details class="faq"><summary>Wie lange ist der VKU gültig?</summary><p>Die Kursbestätigung ist ab dem Kursabschluss unbeschränkt gültig. Das gilt schon seit 2021.</p></details>
+</div>
+<h3 style="margin: 48px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Die Theorieprüfung</h3>
+<div>
+<details class="faq"><summary>Wie sieht die Theorieprüfung aus?</summary><p>Für Auto (Kategorie B) und Motorrad (Kategorie A und A1) gibt es die Basistheorieprüfung mit 55 Fragen. Dazu gehören auch Fahrassistenz- und Automatisierungssysteme, Verkehrskunde und Verkehrssinn. Darum machst du den VKU vor der Theorieprüfung.</p></details>
+<details class="faq"><summary>Ich habe die gelbe Zulassungskarte schon. Was gilt für mich?</summary><p>Du legst die Basistheorieprüfung mit 55 Fragen ab, auch wenn du die gelbe Karte schon früher bekommen hast. Es lohnt sich, den VKU vorher zu besuchen, weil seine Inhalte in der Prüfung vorkommen.</p></details>
+</div>
+<h3 style="margin: 48px 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Anmeldung und Kurs bei uns</h3>
+<div>
+<details class="faq"><summary>Muss ich den VKU bei meiner eigenen Fahrlehrerin oder meinem eigenen Fahrlehrer besuchen?</summary><p>Nein. Du kannst dich in jedem unserer drei Lokale anmelden, egal bei wem du später Fahrstunden nimmst. Anmelden kann sich jede und jeder.</p></details>
+<details class="faq"><summary>Wie bezahle ich den Kurs?</summary><p>Mit TWINT oder bar.</p></details>
+<details class="faq"><summary>Bekomme ich eine Bestätigung meiner Anmeldung?</summary><p>Ja, du bekommst eine Bestätigung per E-Mail.</p></details>
+<details class="faq"><summary>Was mache ich, wenn ich nicht kommen kann?</summary><p>Melde dich so früh wie möglich bei uns. Bis 72 Stunden vor dem Kurs kannst du kostenlos absagen. Sagst du später ab, wird der volle Kursbetrag fällig.</p></details>
+</div>
+<div style="margin-top: 56px; background: var(--surface); border: 1px solid var(--line); border-radius: 20px; padding: 32px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 24px">
+<div>
+<h3 class="serif" style="margin: 0; font-size: 34px; line-height: 1.05">Noch Fragen?</h3>
+<p style="margin: 8px 0 0; font-size: 17px; color: var(--muted)">Melde dich direkt bei einer unserer Fahrlehrer/innen.</p>
+</div>
+<a class="btn" href="#team">Zu den Fahrlehrer/innen ↑</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid var(--line)">
+<div class="fuss">
+<img class="fuss-logo" src="bilder/logo-verkehrsschule-fuss.webp" width="520" height="441" alt="Logo Verkehrsschule Oberbaselbiet" loading="lazy" decoding="async">
+<div style="display: flex; flex-direction: column; align-items: flex-end; gap: 14px; font-size: 14px; color: var(--muted); text-align: right; margin-left: auto">
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 24px">
+<a href="impressum.html">Impressum</a>
+<a href="datenschutz.html">Datenschutz</a>
+<a href="verwaltung/">Login für Fahrlehrer/innen</a>
+</div>
+<div style="display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 12px 24px">
+<span>© 2027 Verkehrsschule Oberbaselbiet</span>
+<a href="https://avadam26.github.io/avadam/" target="_blank" rel="noopener" class="credit" style="display: inline-flex; align-items: center; gap: 10px; text-decoration: none; font-size: 12px; color: var(--muted)">Webseite erstellt von<img class="credit-logo" src="bilder/avadam.svg" alt="AVADAM" style="height: 14px; width: auto; display: block"></a>
+</div>
+</div>
+</div>
+</footer>
+
+<div class="smoke" id="smoke" aria-hidden="true">
+<span style="left: -4px; --dx: -16px; animation-delay: 0s"></span>
+<span style="left: -2px; --dx: -10px; animation-delay: .18s"></span>
+<span style="left: 0px; --dx: -20px; animation-delay: .36s"></span>
+<span style="right: -4px; --dx: 16px; animation-delay: .09s"></span>
+<span style="right: -2px; --dx: 10px; animation-delay: .27s"></span>
+<span style="right: 0px; --dx: 20px; animation-delay: .45s"></span>
+</div>
+<button type="button" class="topcar" id="topcar" aria-label="Nach oben">
+<svg width="56" height="72" viewBox="0 0 56 72" aria-hidden="true">
+<rect x="4" y="12" width="6" height="14" rx="3" fill="#1B1F27"></rect>
+<rect x="46" y="12" width="6" height="14" rx="3" fill="#1B1F27"></rect>
+<rect x="4" y="48" width="6" height="14" rx="3" fill="#1B1F27"></rect>
+<rect x="46" y="48" width="6" height="14" rx="3" fill="#1B1F27"></rect>
+<rect x="8" y="4" width="40" height="64" rx="14" fill="#FFFFFF" stroke="#CFC9BF" stroke-width="1.5"></rect>
+<rect x="24" y="4.8" width="8" height="62.4" fill="#D7192A"></rect>
+<path d="M14 26 Q28 18 42 26 L39 34 Q28 30 17 34 Z" fill="#33404F"></path>
+<path d="M17 52 Q28 55 39 52 L41 58 Q28 62 15 58 Z" fill="#33404F"></path>
+<rect x="11" y="6" width="9" height="4" rx="2" fill="#FFE07A"></rect>
+<rect x="36" y="6" width="9" height="4" rx="2" fill="#FFE07A"></rect>
+<rect x="12" y="63" width="8" height="3" rx="1.5" fill="#D7192A"></rect>
+<rect x="36" y="63" width="8" height="3" rx="1.5" fill="#D7192A"></rect>
+</svg>
+</button>
+</div>
+<script src="app.js?v=20261208"></script>
+</body>
+</html>
