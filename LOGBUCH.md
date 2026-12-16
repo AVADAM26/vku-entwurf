@@ -56,6 +56,7 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Neues Logo der Verkehrsschule mit allen acht Fahrschulen (ohne Egis). Fotos beim Darüberfahren jetzt für alle acht, neu auch Dominic Imhof und Georg Schweingruber. |
 | Fusszeile auf allen vier Seiten rechtsbündig: oben die Links, darunter «© 2027 Verkehrsschule Oberbaselbiet» und «Webseite erstellt von AVADAM». |
 | Kopf: «Verkehrsschule Oberbaselbiet» erscheint links, sobald man am grossen Titel vorbeigescrollt hat. Fuss: Logo links, bündig mit dem Schriftzug im Kopf. |
+| Impressum und Datenschutz: Kontakt «Verkehrsschule Oberbaselbiet, vertreten durch Dominic Imhof, Schulgasse 3, 4460 Gelterkinden» statt Max Muster. E-Mail und Telefon noch offen. |
 | Blocksatz mit Silbentrennung ab 768 px auf allen vier Seiten, Handy bleibt linksbündig. |
 | Quelle im Kasten «Neu seit 1. Januar 2027»: Kanton St. Gallen ersetzt durch die Seite der MFK Basel-Landschaft «Gesetzesänderungen ab 1. Januar 2027». |
 | Testseite blocksatz-test.html (Kopie der Startseite mit Blocksatz und Silbentrennung) für Christian Wüthrich, nicht verlinkt. Die richtige Seite bleibt unverändert. |
