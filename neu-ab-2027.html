@@ -122,6 +122,11 @@ input:focus{outline:2px solid var(--accent);outline-offset:1px}
 .fuss-logo{display:block;height:115px;width:auto}
 .site.dark .fuss-logo{background:#FFFFFF;border-radius:12px;padding:8px}
 .theme-btn{width:44px;min-width:44px;min-height:44px;height:44px;padding:0!important;flex:none}
+
+/* Blocksatz ab Tablet (Wunsch Christian Wüthrich, Entscheid Dani 16.12.2026). Handy bleibt linksbündig. */
+@media (min-width:768px){
+  :is(p,li,dd):not(header *):not(footer *):not(nav *):not(form *){text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
+}
 </style>
 </head>
 <body>
