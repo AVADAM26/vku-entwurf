@@ -122,7 +122,7 @@ Die Seite geht im Januar 2027 live. Darum stehen alle Texte so, als wären wir s
 
 - Kopf (Dani, 16. November und 8. Dezember 2026): kein Logo-Platzhalter. Der Schriftzug «Verkehrsschule Oberbaselbiet» (`#kopf-name`, Montserrat 800) erscheint links im Kopf erst, wenn der grosse Titel (erstes h1) beim Scrollen aus dem Bild ist, damit man immer weiss, wo man ist. Auf allen vier Seiten, Steuerung in `app.js`. Das Logo steht rechts vom Titel (siehe «Logo rechts vom Titel»). Weitere Punkte besprechen die Fahrlehrer/innen am 18. November 2026.
 - Gruppenfoto aller acht statt der Platzhalter-Illustration. Vorschlag: gemeinsamer Fototermin mit Adi.
-- Kurzportraits der Fahrlehrer (teils „[Kurzportrait folgt]“).
+- Kurzportraits der Fahrlehrer (teils „[Kurzportrait folgt]“). Fehlend: Georg Schweingruber, Thomas Stuck. Eingebaut wird, was bis 2. Januar 2027 kommt; am 3. Januar 2027 gibt Dani das Projekt ab (Dani, 16. Dezember 2026). Ob AVADAM die ersten echten Termine einträgt oder die Fahrlehrer/innen selbst, klärt Dani ab.
 - Fotos von Rahel Schaffner und Cornelia Zumbrunn: Bis jetzt gibt es von beiden nur ein Bild ihres Fahrschulautos, das steht vorläufig auf ihrer Karte.
 - Kontaktangaben im Impressum (Platzhalter in eckigen Klammern).
 - Echte Kursdaten statt Beispielterminen.
