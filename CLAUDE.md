@@ -116,7 +116,7 @@ Die Seite geht im Januar 2027 live. Darum stehen alle Texte so, als wären wir s
 - Server-Logdaten nur so lange wie nötig. Konkrete Dauer beim Hosting klären und möglichst kurz einstellen.
 - Die Schriften liegen seit dem 2. November 2026 lokal in `schriften/` (alle SIL Open Font License, Hanken als variable Schrift für 400 bis 700). Kein Aufruf mehr an Google, auf keiner der vier Seiten. Die Pfade in `schriften.css` sind relativ zur CSS-Datei (`url(datei.woff2)`), nicht `url(schriften/…)`, sonst lädt der Browser die Schriften nicht.
 - **Wer sieht die Daten** (Dani, 11. November 2026): Anmeldungen kommen per E-Mail bei den Fahrlehrer/innen an, welche die Kurse verwalten, und werden an die anderen weitergegeben, soweit nötig. Bewusst ohne Namen und ohne Kanal (die Fahrlehrer/innen tauschen sich in einem Gruppenchat aus). Darum heisst es auch «Die Webseite und das Anmeldeformular laufen auf Servern in der Schweiz», nicht «Alle Daten liegen in der Schweiz». Verantwortlich im Sinn des DSG sind die Fahrlehrer/innen, die Allware AG speichert in ihrem Auftrag.
-- Kontakt im Impressum und Datenschutz (Dani, 16. Dezember 2026): «Verkehrsschule Oberbaselbiet, vertreten durch Dominic Imhof, Schulgasse 3, 4460 Gelterkinden». E-Mail und Telefon noch Platzhalter.
+- Kontakt im Impressum und Datenschutz (Dani, 16. Dezember 2026): «Verkehrsschule Oberbaselbiet, vertreten durch Dominic Imhof, Schulgasse 3, 4460 Gelterkinden», E-Mail anmeldung@verkehrsschule-oberbaselbiet.ch. Bewusst keine Telefonnummer (Dani).
 
 ## Noch offen
 
@@ -124,7 +124,6 @@ Die Seite geht im Januar 2027 live. Darum stehen alle Texte so, als wären wir s
 - Gruppenfoto aller acht statt der Platzhalter-Illustration. Vorschlag: gemeinsamer Fototermin mit Adi.
 - Kurzportraits der Fahrlehrer (teils „[Kurzportrait folgt]“). Fehlend: Georg Schweingruber, Thomas Stuck. Eingebaut wird, was bis 2. Januar 2027 kommt; am 3. Januar 2027 gibt Dani das Projekt ab (Dani, 16. Dezember 2026). Ob AVADAM die ersten echten Termine einträgt oder die Fahrlehrer/innen selbst, klärt Dani ab.
 - Fotos von Rahel Schaffner und Cornelia Zumbrunn: Bis jetzt gibt es von beiden nur ein Bild ihres Fahrschulautos, das steht vorläufig auf ihrer Karte.
-- Kontaktangaben im Impressum (Platzhalter in eckigen Klammern).
 - Echte Kursdaten statt Beispielterminen.
 - **Preise:** VKU CHF 190.00 ohne Zusatz (seit 24. November 2026, vorher 200.00 inklusive Lernmaterial), Nothelfer CHF 150.00 inklusive Ausweis. Preis in `daten/kurse.json`, der Zusatz «inklusive Ausweis» steht fest im HTML unter dem Preis.
 - Die Fahrlehrer/innen liefern noch: Logo, Texte für die Kurzportraits.
