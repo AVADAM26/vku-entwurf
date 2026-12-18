@@ -1,0 +1,8 @@
+# Alle Aufrufe über http auf https umleiten (Server der Allware AG, Apache).
+# Auf GitHub Pages wirkungslos.
+<IfModule mod_rewrite.c>
+RewriteEngine On
+RewriteCond %{HTTPS} !=on
+RewriteCond %{HTTP:X-Forwarded-Proto} !=https
+RewriteRule ^ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
+</IfModule>

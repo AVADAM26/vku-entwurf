@@ -56,6 +56,7 @@ schriften/        Hanken Grotesk (Text) und die Titelschriften Montserrat (700, 
 bilder/           Fotos der Fahrlehrer, Platzhalter, AVADAM Logo
 LOGBUCH.md        Sitzungs-Log: was wann geändert wurde, mit Commits
 robots.txt        sperrt im Entwurf alles
+.htaccess         leitet auf dem Server der Allware http auf https um (Dani, 18. Dezember 2026); SSL aktiv seit 18. Dezember 2026 (Roger)
 .gitignore        hält benutzer.php, konfig.php und daten/sicherung/ aus dem Repository
 ```
 
