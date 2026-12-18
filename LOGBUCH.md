@@ -56,6 +56,7 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Neues Logo der Verkehrsschule mit allen acht Fahrschulen (ohne Egis). Fotos beim Darüberfahren jetzt für alle acht, neu auch Dominic Imhof und Georg Schweingruber. |
 | Fusszeile auf allen vier Seiten rechtsbündig: oben die Links, darunter «© 2027 Verkehrsschule Oberbaselbiet» und «Webseite erstellt von AVADAM». |
 | Kopf: «Verkehrsschule Oberbaselbiet» erscheint links, sobald man am grossen Titel vorbeigescrollt hat. Fuss: Logo links, bündig mit dem Schriftzug im Kopf. |
+| CLAUDE.md für Adi: Stand Server, Auftrag «Passwort ändern» in der Verwaltung, Zuständigkeit bei vergessenen Passwörtern (Dominic, danach Allware). |
 | .htaccess: Umleitung http auf https für den Server der Allware. Roger hat SSL aktiviert, Weiterleitungen freigeschaltet und die Kundendaten umgestellt. |
 | Korrigiertes Logo der Fahrlehrer/innen (Böbbi mit L-Schild) im Kopf und im Fuss, Seitenverhältnis 1600 × 1326, acht Foto-Knöpfe neu gesetzt. |
 | Impressum und Datenschutz: E-Mail anmeldung@verkehrsschule-oberbaselbiet.ch, keine Telefonnummer. |
