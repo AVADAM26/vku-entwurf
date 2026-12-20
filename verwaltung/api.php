@@ -66,6 +66,32 @@ function tokenPruefen(array $eingabe): void {
     }
 }
 
+
+// ---------- Bremse gegen Passwort-Raten (nach dem Muster von GuardOpS, Dani 20. Dezember 2026) ----------
+// Zwei Grenzen: 5 Fehlversuche pro Benutzername oder 20 pro Absender-Adresse in 15 Minuten, dann 15 Minuten Pause.
+// Die Sperre läuft von selbst ab, damit niemand einen Fahrlehrer dauerhaft aussperren kann.
+// Gespeichert werden nur Abdrücke (Hash) von Name und Adresse, keine Klartexte, und nur für kurze Zeit.
+const BREMSE_FENSTER = 900;   // Sekunden, in denen Fehlversuche zählen
+const BREMSE_MAX_NAME = 5;
+const BREMSE_MAX_ADRESSE = 20;
+$versucheDatei = __DIR__ . '/versuche.php';   // beginnt mit PHP-Code, darum im Browser nicht lesbar
+
+function bremseLesen($fh): array {
+    rewind($fh);
+    $roh = (string) stream_get_contents($fh);
+    $json = substr($roh, (int) strpos($roh, "\n") + 1);
+    $liste = json_decode($json, true);
+    if (!is_array($liste)) return [];
+    $grenze = time() - BREMSE_FENSTER;
+    return array_values(array_filter($liste, function ($v) use ($grenze) { return is_array($v) && ($v['z'] ?? 0) > $grenze; }));
+}
+function bremseSchreiben($fh, array $liste): void {
+    ftruncate($fh, 0); rewind($fh);
+    fwrite($fh, "<?php exit; ?>\n" . json_encode($liste));
+    fflush($fh);
+}
+function abdruck(string $wert): string { return hash('sha256', 'vku|' . $wert); }
+
 switch ($aktion) {
     case 'status':
         antwort(angemeldet()
@@ -73,14 +99,39 @@ switch ($aktion) {
             : ['ok' => true, 'angemeldet' => false]);
 
     case 'login':
-        // Kleine Bremse gegen Durchprobieren: nach jedem Fehlversuch eine Sekunde warten.
         $name = trim((string) ($eingabe['benutzer'] ?? ''));
         $pw = (string) ($eingabe['passwort'] ?? '');
+        $nameAbdruck = abdruck(mb_strtolower($name));
+        $adresseAbdruck = abdruck((string) ($_SERVER['REMOTE_ADDR'] ?? 'unbekannt'));
+
+        // Zuerst die Bremse, noch bevor das Passwort geprüft wird. Gilt auch für erfundene Namen,
+        // damit man an der Sperre nicht erkennt, ob es den Namen gibt.
+        $fh = @fopen($versucheDatei, 'c+');
+        if ($fh === false) antwort(['ok' => false, 'fehler' => 'Anmeldung gerade nicht möglich. Darf der Webserver in verwaltung/ schreiben?'], 500);
+        flock($fh, LOCK_EX);
+        $versuche = bremseLesen($fh);
+        $proName = count(array_filter($versuche, function ($v) use ($nameAbdruck) { return $v['n'] === $nameAbdruck; }));
+        $proAdresse = count(array_filter($versuche, function ($v) use ($adresseAbdruck) { return $v['a'] === $adresseAbdruck; }));
+        if ($proName >= BREMSE_MAX_NAME || $proAdresse >= BREMSE_MAX_ADRESSE) {
+            flock($fh, LOCK_UN); fclose($fh);
+            antwort(['ok' => false, 'fehler' => 'Zu viele Fehlversuche. Bitte 15 Minuten warten.'], 429);
+        }
+
+        // Gibt es den Namen nicht, wird trotzdem gerechnet (Blindprüfung wie bei GuardOpS).
+        // Sonst verriete die Antwortzeit, welche Namen es gibt.
         $hash = $benutzer[$name] ?? null;
-        if ($hash === null || !password_verify($pw, $hash)) {
+        $stimmt = password_verify($pw, $hash ?? '$2y$10$CvS7ilCV5m5wv4a6Xpv1rOw/rG2YyO1cxCG/4JkhyW0CbtuRM8V7W') && $hash !== null;
+        if (!$stimmt) {
+            $versuche[] = ['n' => $nameAbdruck, 'a' => $adresseAbdruck, 'z' => time()];
+            bremseSchreiben($fh, $versuche);
+            flock($fh, LOCK_UN); fclose($fh);
             sleep(1);
             antwort(['ok' => false, 'fehler' => 'Benutzername oder Passwort stimmt nicht'], 401);
         }
+        // Geschafft: Die Fehlversuche dieses Namens sind erledigt.
+        bremseSchreiben($fh, array_values(array_filter($versuche, function ($v) use ($nameAbdruck) { return $v['n'] !== $nameAbdruck; })));
+        flock($fh, LOCK_UN); fclose($fh);
+
         session_regenerate_id(true);
         $_SESSION['benutzer'] = $name;
         $_SESSION['token'] = bin2hex(random_bytes(16));

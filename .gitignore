@@ -1,5 +1,7 @@
 # Echte Zugangsdaten und Konfiguration bleiben auf dem Server
 verwaltung/benutzer.php
 verwaltung/konfig.php
+# Kurzzeitgedächtnis der Bremse gegen Passwort-Raten
+verwaltung/versuche.php
 # Sicherungskopien der Verwaltung
 daten/sicherung/
