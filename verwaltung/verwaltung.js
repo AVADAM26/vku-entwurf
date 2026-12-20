@@ -238,15 +238,20 @@
   }
 
   // ---------- Login ----------
-  function zeigeLogin(fehler) {
-    $('login').hidden = false; $('app').hidden = true; $('fuss').hidden = true;
+  var angemeldetAls = '';
+  function zeigeLogin(fehler, info) {
+    $('login').hidden = false; $('app').hidden = true; $('fuss').hidden = true; $('passwort').hidden = true;
     $('wer').hidden = true; document.querySelector('[data-action="logout"]').hidden = true;
+    document.querySelector('[data-action="passwort"]').hidden = true;
     var f = $('login-fehler'); f.textContent = fehler || ''; f.hidden = !fehler;
+    var i = $('login-info'); i.textContent = info || ''; i.hidden = !info;
   }
   function zeigeApp(benutzer) {
     $('login').hidden = true; $('app').hidden = false;
+    angemeldetAls = benutzer || '';
     if (benutzer) { $('wer').textContent = 'Angemeldet als ' + benutzer; $('wer').hidden = false; }
     document.querySelector('[data-action="logout"]').hidden = vorschau;
+    document.querySelector('[data-action="passwort"]').hidden = vorschau;
     ladenAlle().then(renderAlles).catch(function () { meldung('Die Daten konnten nicht geladen werden.', 'fehler'); $('fuss').hidden = false; });
   }
   $('login-form').addEventListener('submit', function (e) {
@@ -257,6 +262,49 @@
       token = j.token;
       zeigeApp(j.benutzer);
     }).catch(function (err) { zeigeLogin(err.message === 'kein-server' ? 'Der Server antwortet nicht.' : err.message); });
+  });
+
+  // ---------- Passwort ändern ----------
+  // Gleiches Muster wie bei GuardOpS: bisheriges Passwort verlangen, neues mindestens 10 Zeichen. Danach abmelden (Dani, 20. Dezember 2026).
+  var AUGE_ZU = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></svg>';
+  var AUGE_OFFEN = '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 3l18 18"/><path d="M10.6 5.1A10.5 10.5 0 0 1 12 5c6.5 0 10 7 10 7a17 17 0 0 1-3.2 4.2M6.6 6.6C3.8 8.3 2 12 2 12s3.5 7 10 7a10 10 0 0 0 5.4-1.6"/><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"/></svg>';
+  function augeSetzen(b, sichtbar) {
+    b.innerHTML = sichtbar ? AUGE_OFFEN : AUGE_ZU;
+    var t = sichtbar ? 'Passwort verbergen' : 'Passwort anzeigen';
+    b.setAttribute('aria-label', t); b.title = t;
+  }
+  document.querySelectorAll('.auge').forEach(function (b) { augeSetzen(b, false); });
+  function passwortFehler(text) { var f = $('passwort-fehler'); f.textContent = text || ''; f.hidden = !text; }
+  function zeigePasswort() {
+    if (geaendert()) { alert('Du hast noch ungespeicherte Änderungen. Bitte zuerst speichern oder verwerfen.'); return; }
+    var form = $('passwort-form');
+    form.reset(); passwortFehler('');
+    form.benutzer.value = angemeldetAls;
+    form.querySelectorAll('.pw input').forEach(function (i) { i.type = 'password'; });
+    form.querySelectorAll('.auge').forEach(function (b) { augeSetzen(b, false); });
+    $('app').hidden = true; $('fuss').hidden = true; $('passwort').hidden = false;
+    form.alt.focus();
+  }
+  function versteckePasswort() {
+    $('passwort-form').reset();
+    $('passwort').hidden = true; $('app').hidden = false; fussZeigen();
+  }
+  $('passwort-form').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var form = e.target, alt = form.alt.value, neu = form.neu.value, neu2 = form.neu2.value;
+    if (neu.length < 10) { passwortFehler('Das neue Passwort braucht mindestens 10 Zeichen.'); return; }
+    if (neu !== neu2) { passwortFehler('Die beiden neuen Passwörter stimmen nicht überein.'); return; }
+    if (neu === alt) { passwortFehler('Das neue Passwort muss anders sein als das bisherige.'); return; }
+    var knopf = form.querySelector('button[type=submit]');
+    knopf.disabled = true; passwortFehler('');
+    api('passwort', { alt: alt, neu: neu }).then(function (j) {
+      form.reset();
+      if (j.ok) { token = ''; zeigeLogin('', 'Passwort geändert. Bitte melde dich mit dem neuen Passwort an.'); return; }
+      if (/angemeldet|Sitzung/i.test(j.fehler || '')) { token = ''; zeigeLogin('Du bist nicht mehr angemeldet. Bitte neu anmelden.'); return; }
+      passwortFehler(j.fehler || 'Das hat nicht geklappt.');
+    }).catch(function () {
+      passwortFehler('Der Server antwortet nicht. Bitte nochmals versuchen.');
+    }).then(function () { knopf.disabled = false; });
   });
 
   // ---------- Allgemein ----------
@@ -274,10 +322,21 @@
   try { if (localStorage.getItem('vku-theme') === 'dark') setTheme(true); } catch (e) {}
 
   document.addEventListener('click', function (e) {
+    var auge = e.target.closest('.auge');
+    if (auge) {
+      e.preventDefault();
+      var feld = auge.parentNode.querySelector('input');
+      var sichtbar = feld.type === 'password';
+      feld.type = sichtbar ? 'text' : 'password';
+      augeSetzen(auge, sichtbar);
+      return;
+    }
     var t = e.target.closest('[data-action],[data-reiter]'); if (!t) return;
     if (t.hasAttribute('data-reiter')) { zeigeReiter(t.getAttribute('data-reiter')); return; }
     var a = t.getAttribute('data-action');
     if (a === 'theme') setTheme(!site.classList.contains('dark'));
+    else if (a === 'passwort') zeigePasswort();
+    else if (a === 'passwort-abbrechen') versteckePasswort();
     else if (a === 'speichern') speichern();
     else if (a === 'verwerfen') { if (confirm('Alle ungespeicherten Änderungen verwerfen?')) { SAMMLUNGEN.forEach(function (s) { daten[s] = klon(original[s]); }); renderAlles(); } }
     else if (a === 'logout') api('logout', {}).then(function () { token = ''; zeigeLogin(); }).catch(function () { zeigeLogin(); });
