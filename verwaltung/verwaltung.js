@@ -250,6 +250,8 @@
     document.querySelector('[data-action="passwort"]').hidden = true;
     var f = $('login-fehler'); f.textContent = fehler || ''; f.hidden = !fehler;
     var i = $('login-info'); i.textContent = info || ''; i.hidden = !info;
+    // Passwortfeld nach jedem Abmelden leer, sonst könnte jemand an einem verlassenen PC einfach «Anmelden» drücken (Dani, 20. Dezember 2026).
+    $('login-form').passwort.value = '';
   }
   function zeigeApp(benutzer) {
     $('login').hidden = true; $('app').hidden = false;
@@ -265,6 +267,7 @@
     api('login', { benutzer: fd.get('benutzer'), passwort: fd.get('passwort') }).then(function (j) {
       if (!j.ok) throw new Error(j.fehler || 'Anmeldung fehlgeschlagen');
       token = j.token;
+      e.target.passwort.value = '';
       zeigeApp(j.benutzer);
     }).catch(function (err) { zeigeLogin(err.message === 'kein-server' ? 'Der Server antwortet nicht.' : err.message); });
   });
