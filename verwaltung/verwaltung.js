@@ -77,7 +77,12 @@
   }
 
   // ---------- Server ----------
+  // Nach 60 Minuten ohne Anfrage an den Server meldet der Server ab. Die Seite tut es zur gleichen Zeit
+  // und räumt den Bildschirm, damit niemand an einem verlassenen PC etwas sieht (Dani, 20. Dezember 2026).
+  var LEERLAUF_MS = 60 * 60 * 1000;
+  var zuletztServer = Date.now();
   function api(aktion, body) {
+    zuletztServer = Date.now();
     return fetch(API + '?aktion=' + aktion, {
       method: body ? 'POST' : 'GET',
       headers: body ? { 'Content-Type': 'application/json' } : {},
@@ -306,6 +311,18 @@
       passwortFehler('Der Server antwortet nicht. Bitte nochmals versuchen.');
     }).then(function () { knopf.disabled = false; });
   });
+
+  // ---------- Automatisch abmelden ----------
+  setInterval(function () {
+    if (vorschau || !token) return;
+    if (Date.now() - zuletztServer < LEERLAUF_MS) return;
+    token = '';
+    api('logout', {}).catch(function () {});
+    daten = {}; original = {};
+    ['termine-liste', 'lokale-liste', 'kurse-liste'].forEach(function (id) { $(id).innerHTML = ''; });
+    $('passwort-form').reset();
+    zeigeLogin('Du wurdest nach 60 Minuten ohne Speichern automatisch abgemeldet. Ungespeicherte Änderungen sind verworfen.');
+  }, 30000);
 
   // ---------- Allgemein ----------
   function themeIcon(b, dark) {

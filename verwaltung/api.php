@@ -23,6 +23,11 @@ if (!is_file($benutzerDatei)) {
 }
 $benutzer = require $benutzerDatei;   // ['name' => 'passwort-hash', ...]
 
+// Nach 60 Minuten ohne Aktivität (Laden, Speichern, Passwort ändern) ist man abgemeldet (Dani, 20. Dezember 2026; 15 Minuten wären zu knapp).
+const LEERLAUF_SEKUNDEN = 3600;
+// PHP räumt Sitzungen sonst schon nach 24 Minuten weg (Standard 1440 Sekunden), das wäre vor unseren 60 Minuten.
+ini_set('session.gc_maxlifetime', (string) (LEERLAUF_SEKUNDEN + 600));
+
 session_name('vku_verwaltung');
 session_set_cookie_params([
     'lifetime' => 0,
@@ -32,6 +37,17 @@ session_set_cookie_params([
     'samesite' => 'Strict',
 ]);
 session_start();
+
+// Abgelaufen? Dann Sitzung leeren. Sonst die Uhr neu starten.
+if (!empty($_SESSION['benutzer'])) {
+    if (time() - (int) ($_SESSION['zuletzt'] ?? 0) > LEERLAUF_SEKUNDEN) {
+        $_SESSION = [];
+        session_destroy();
+        session_start();
+    } else {
+        $_SESSION['zuletzt'] = time();
+    }
+}
 
 $aktion = $_GET['aktion'] ?? '';
 $eingabe = [];
@@ -68,6 +84,7 @@ switch ($aktion) {
         session_regenerate_id(true);
         $_SESSION['benutzer'] = $name;
         $_SESSION['token'] = bin2hex(random_bytes(16));
+        $_SESSION['zuletzt'] = time();
         antwort(['ok' => true, 'benutzer' => $name, 'token' => $_SESSION['token']]);
 
     case 'passwort':
