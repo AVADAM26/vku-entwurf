@@ -70,6 +70,32 @@ switch ($aktion) {
         $_SESSION['token'] = bin2hex(random_bytes(16));
         antwort(['ok' => true, 'benutzer' => $name, 'token' => $_SESSION['token']]);
 
+    case 'passwort':
+        // Eigenes Passwort ändern. Das bisherige Passwort wird verlangt, sonst könnte jemand an einem offenen PC das Konto übernehmen.
+        tokenPruefen($eingabe);
+        $wer = $_SESSION['benutzer'];
+        $alt = (string) ($eingabe['alt'] ?? '');
+        $neu = (string) ($eingabe['neu'] ?? '');
+
+        // Regel wie bei GuardOpS (Dani, 20. Dezember 2026): nur die Länge zählt, mindestens 10 Zeichen, kein Zwang zu Sonderzeichen.
+        if (mb_strlen($neu) < 10) antwort(['ok' => false, 'fehler' => 'Das neue Passwort braucht mindestens 10 Zeichen'], 400);
+        if ($neu === $alt) antwort(['ok' => false, 'fehler' => 'Das neue Passwort muss anders sein als das bisherige'], 400);
+        if (!password_verify($alt, $benutzer[$wer] ?? '')) {
+            sleep(1);
+            antwort(['ok' => false, 'fehler' => 'Das bisherige Passwort stimmt nicht'], 401);
+        }
+
+        $benutzer[$wer] = password_hash($neu, PASSWORD_DEFAULT);
+        $inhalt = "<?php\n// Logins der Verwaltung. Bleibt auf dem Server, nie ins Repository.\nreturn " . var_export($benutzer, true) . ";\n";
+        if (file_put_contents($benutzerDatei, $inhalt, LOCK_EX) === false) {
+            antwort(['ok' => false, 'fehler' => 'Passwort liess sich nicht speichern. Darf der Webserver benutzer.php schreiben?'], 500);
+        }
+        if (function_exists('opcache_invalidate')) opcache_invalidate($benutzerDatei, true);
+        // Danach abmelden, man meldet sich gleich mit dem neuen Passwort an (Dani, 20. Dezember 2026).
+        $_SESSION = [];
+        session_destroy();
+        antwort(['ok' => true]);
+
     case 'logout':
         $_SESSION = [];
         session_destroy();
