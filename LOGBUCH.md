@@ -143,3 +143,10 @@ Offen aus dem gleichen Dokument: neue Texte für die Kurskarten VKU und Nothilfe
 | Änderung |
 |---|
 | Jede Lokal-Karte hat eine eigene Sprungmarke (`#lokal-gelterkinden`, `#lokal-liestal`, `#lokal-oberdorf`), damit Rahels Seite direkt zur Terminauswahl eines Lokals verlinken kann. Dazu Abstand nach oben (`scroll-margin-top`), damit die Kopfzeile die Karte nicht verdeckt. Am Aussehen ändert sich nichts. |
+
+## 20. Dezember 2026 · Dani mit Claude, Login sicherer und «Passwort ändern»
+
+| Änderung |
+|---|
+| Verwaltung: Knopf «Passwort ändern» oben neben «Abmelden». Karte statt der Termine (kein Pop-up) mit bisherigem Passwort, neuem Passwort und Wiederholung, je mit Auge zum Einblenden. Mindestens 10 Zeichen, sonst keine Regeln (wie bei GuardOpS). `api.php` prüft das bisherige Passwort, schreibt den neuen Hash mit Dateisperre in `benutzer.php` und meldet danach ab. |
+| Verwaltung: Nach 60 Minuten ohne Anfrage an den Server automatisch abgemeldet, auf dem Server und in der Seite. Der Bildschirm wird geleert, ungespeicherte Änderungen sind weg (Datenschutz, Dani). `session.gc_maxlifetime` angehoben, weil PHP Sitzungen sonst schon nach 24 Minuten löscht. |
