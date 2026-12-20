@@ -90,6 +90,13 @@ function bremseSchreiben($fh, array $liste): void {
     fwrite($fh, "<?php exit; ?>\n" . json_encode($liste));
     fflush($fh);
 }
+// Startpasswort (Dani, 20. Dezember 2026): Ein Eintrag in benutzer.php, der mit «START:» beginnt, ist ein vergebenes
+// Startpasswort. Wer sich damit anmeldet, muss zuerst ein eigenes Passwort setzen, sonst kommt er nicht in die Verwaltung.
+// So kennt danach niemand ausser der Person selbst das Passwort. Beim Wechsel fällt die Markierung von selbst weg.
+const START_MARKE = 'START:';
+function hashVon(string $wert): string { return str_starts_with($wert, START_MARKE) ? substr($wert, strlen(START_MARKE)) : $wert; }
+function istStartpasswort(string $wert): bool { return str_starts_with($wert, START_MARKE); }
+
 // Für die Anzeige oben «Angemeldet als Roger»: erster Buchstabe gross.
 function anzeigeName(string $name): string { return mb_strtoupper(mb_substr($name, 0, 1)) . mb_substr($name, 1); }
 function abdruck(string $wert): string { return hash('sha256', 'vku|' . $wert); }
@@ -97,7 +104,7 @@ function abdruck(string $wert): string { return hash('sha256', 'vku|' . $wert); 
 switch ($aktion) {
     case 'status':
         antwort(angemeldet()
-            ? ['ok' => true, 'angemeldet' => true, 'benutzer' => anzeigeName($_SESSION['benutzer']), 'token' => $_SESSION['token']]
+            ? ['ok' => true, 'angemeldet' => true, 'benutzer' => anzeigeName($_SESSION['benutzer']), 'token' => $_SESSION['token'], 'muss_wechseln' => !empty($_SESSION['wechseln'])]
             : ['ok' => true, 'angemeldet' => false]);
 
     case 'login':
@@ -127,7 +134,7 @@ switch ($aktion) {
         // Gibt es den Namen nicht, wird trotzdem gerechnet (Blindprüfung wie bei GuardOpS).
         // Sonst verriete die Antwortzeit, welche Namen es gibt.
         $hash = $benutzer[$name] ?? null;
-        $stimmt = password_verify($pw, $hash ?? '$2y$10$CvS7ilCV5m5wv4a6Xpv1rOw/rG2YyO1cxCG/4JkhyW0CbtuRM8V7W') && $hash !== null;
+        $stimmt = password_verify($pw, $hash !== null ? hashVon($hash) : '$2y$10$CvS7ilCV5m5wv4a6Xpv1rOw/rG2YyO1cxCG/4JkhyW0CbtuRM8V7W') && $hash !== null;
         if (!$stimmt) {
             $versuche[] = ['n' => $nameAbdruck, 'a' => $adresseAbdruck, 'z' => time()];
             bremseSchreiben($fh, $versuche);
@@ -143,7 +150,8 @@ switch ($aktion) {
         $_SESSION['benutzer'] = $name;
         $_SESSION['token'] = bin2hex(random_bytes(16));
         $_SESSION['zuletzt'] = time();
-        antwort(['ok' => true, 'benutzer' => anzeigeName($name), 'token' => $_SESSION['token']]);
+        $_SESSION['wechseln'] = istStartpasswort((string) $hash);
+        antwort(['ok' => true, 'benutzer' => anzeigeName($name), 'token' => $_SESSION['token'], 'muss_wechseln' => $_SESSION['wechseln']]);
 
     case 'passwort':
         // Eigenes Passwort ändern. Das bisherige Passwort wird verlangt, sonst könnte jemand an einem offenen PC das Konto übernehmen.
@@ -155,7 +163,7 @@ switch ($aktion) {
         // Regel wie bei GuardOpS (Dani, 20. Dezember 2026): nur die Länge zählt, mindestens 10 Zeichen, kein Zwang zu Sonderzeichen.
         if (mb_strlen($neu) < 10) antwort(['ok' => false, 'fehler' => 'Das neue Passwort braucht mindestens 10 Zeichen'], 400);
         if ($neu === $alt) antwort(['ok' => false, 'fehler' => 'Das neue Passwort muss anders sein als das bisherige'], 400);
-        if (!password_verify($alt, $benutzer[$wer] ?? '')) {
+        if (!password_verify($alt, hashVon((string) ($benutzer[$wer] ?? '')))) {
             sleep(1);
             antwort(['ok' => false, 'fehler' => 'Das bisherige Passwort stimmt nicht'], 401);
         }
@@ -178,6 +186,8 @@ switch ($aktion) {
 
     case 'speichern':
         tokenPruefen($eingabe);
+        // Mit einem Startpasswort darf nichts gespeichert werden, auch nicht am Browser vorbei.
+        if (!empty($_SESSION['wechseln'])) antwort(['ok' => false, 'fehler' => 'Bitte zuerst ein eigenes Passwort setzen'], 403);
         $sammlung = (string) ($eingabe['sammlung'] ?? '');
         if (!in_array($sammlung, $sammlungen, true)) antwort(['ok' => false, 'fehler' => 'Unbekannte Sammlung'], 400);
         $daten = $eingabe['daten'] ?? null;

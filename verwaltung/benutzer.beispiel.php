@@ -5,6 +5,8 @@
 // Einen Hash erzeugen (Terminal, PHP vorhanden):
 //   php -r 'echo password_hash("DeinPasswort", PASSWORD_DEFAULT), PHP_EOL;'
 // oder einmalig über die Seite verwaltung/passwort.php (danach wieder löschen).
+// Startpasswort: «START:» direkt vor den Hash schreiben, zum Beispiel 'roger' => 'START:$2y$12$...'.
+// Wer sich damit anmeldet, muss zuerst ein eigenes Passwort setzen. Danach fällt «START:» von selbst weg.
 return [
     'rahel'     => '$2y$10$ersetzen-durch-echten-hash',
     'ken'       => '$2y$10$ersetzen-durch-echten-hash',

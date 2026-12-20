@@ -268,7 +268,7 @@
       if (!j.ok) throw new Error(j.fehler || 'Anmeldung fehlgeschlagen');
       token = j.token;
       e.target.passwort.value = '';
-      zeigeApp(j.benutzer);
+      if (j.muss_wechseln) zeigePflicht(j.benutzer); else zeigeApp(j.benutzer);
     }).catch(function (err) { zeigeLogin(err.message === 'kein-server' ? 'Der Server antwortet nicht.' : err.message); });
   });
 
@@ -283,8 +283,22 @@
   }
   document.querySelectorAll('.auge').forEach(function (b) { augeSetzen(b, false); });
   function passwortFehler(text) { var f = $('passwort-fehler'); f.textContent = text || ''; f.hidden = !text; }
+  // Mit einem Startpasswort: nur die Karte «Passwort ändern», ohne «Abbrechen» (Dani, 20. Dezember 2026).
+  function zeigePflicht(benutzer) {
+    $('login').hidden = true; $('app').hidden = true; $('fuss').hidden = true;
+    angemeldetAls = benutzer || '';
+    if (benutzer) { $('wer').textContent = 'Angemeldet als ' + benutzer; $('wer').hidden = false; }
+    document.querySelector('[data-action="logout"]').hidden = false;
+    document.querySelector('[data-action="passwort"]').hidden = true;
+    oeffnePasswort(true);
+  }
   function zeigePasswort() {
     if (geaendert()) { alert('Du hast noch ungespeicherte Änderungen. Bitte zuerst speichern oder verwerfen.'); return; }
+    oeffnePasswort(false);
+  }
+  function oeffnePasswort(pflicht) {
+    $('passwort-pflicht').hidden = !pflicht;
+    $('passwort-abbrechen').hidden = pflicht;
     var form = $('passwort-form');
     form.reset(); passwortFehler('');
     form.benutzer.value = angemeldetAls;
@@ -307,7 +321,7 @@
     knopf.disabled = true; passwortFehler('');
     api('passwort', { alt: alt, neu: neu }).then(function (j) {
       form.reset();
-      if (j.ok) { token = ''; zeigeLogin('', 'Passwort geändert. Bitte melde dich mit dem neuen Passwort an.'); return; }
+      if (j.ok) { token = ''; zeigeLogin('', 'Passwort geändert. Bitte melde dich mit dem neuen Passwort an.'); if (angemeldetAls) $('login-form').benutzer.value = angemeldetAls; $('login-form').passwort.focus(); return; }
       if (/angemeldet|Sitzung/i.test(j.fehler || '')) { token = ''; zeigeLogin('Du bist nicht mehr angemeldet. Bitte neu anmelden.'); return; }
       passwortFehler(j.fehler || 'Das hat nicht geklappt.');
     }).catch(function () {
@@ -377,7 +391,7 @@
 
   // Start: Gibt es einen Server und bin ich angemeldet?
   api('status').then(function (j) {
-    if (j.angemeldet) { token = j.token; zeigeApp(j.benutzer); }
+    if (j.angemeldet) { token = j.token; if (j.muss_wechseln) zeigePflicht(j.benutzer); else zeigeApp(j.benutzer); }
     else zeigeLogin();
   }).catch(function () {
     vorschau = true;

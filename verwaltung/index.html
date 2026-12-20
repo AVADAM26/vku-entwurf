@@ -67,6 +67,7 @@ h1{margin:0 0 8px;font-size:clamp(36px,5vw,56px);line-height:1}
 .auge{position:absolute;right:2px;top:50%;transform:translateY(-50%);width:44px;height:44px;border:none;background:transparent;color:var(--muted);cursor:pointer;border-radius:10px;display:flex;align-items:center;justify-content:center;padding:0}
 .auge:hover{color:var(--ink)}
 .infotext{color:var(--gruen);font-weight:600;font-size:15px}
+.pflichttext{margin:0;color:var(--accent);font-weight:600;line-height:1.5}
 </style>
 </head>
 <body>
@@ -103,6 +104,7 @@ h1{margin:0 0 8px;font-size:clamp(36px,5vw,56px);line-height:1}
 <section id="passwort" hidden>
 <div class="login karte">
 <h1 class="serif">Passwort ändern.</h1>
+<p class="pflichttext" id="passwort-pflicht" hidden>Du bist mit einem Startpasswort angemeldet. Bitte setze zuerst ein eigenes Passwort, erst danach kommst du in die Verwaltung.</p>
 <p style="margin:0;color:var(--muted);line-height:1.5">Das neue Passwort braucht mindestens 10 Zeichen. Danach meldest du dich mit dem neuen Passwort neu an.</p>
 <form id="passwort-form" style="display:flex;flex-direction:column;gap:14px">
 <input type="text" name="benutzer" autocomplete="username" hidden>
@@ -112,7 +114,7 @@ h1{margin:0 0 8px;font-size:clamp(36px,5vw,56px);line-height:1}
 <p class="fehlertext" id="passwort-fehler" hidden></p>
 <div style="display:flex;gap:10px;flex-wrap:wrap">
 <button type="submit" class="btn gelb">Passwort ändern</button>
-<button type="button" class="btn ghost" data-action="passwort-abbrechen">Abbrechen</button>
+<button type="button" class="btn ghost" data-action="passwort-abbrechen" id="passwort-abbrechen">Abbrechen</button>
 </div>
 </form>
 </div>
@@ -162,6 +164,6 @@ h1{margin:0 0 8px;font-size:clamp(36px,5vw,56px);line-height:1}
 </div>
 </div>
 </div>
-<script src="verwaltung.js?v=20261220-2"></script>
+<script src="verwaltung.js?v=20261220-3"></script>
 </body>
 </html>
