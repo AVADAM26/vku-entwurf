@@ -90,12 +90,14 @@ function bremseSchreiben($fh, array $liste): void {
     fwrite($fh, "<?php exit; ?>\n" . json_encode($liste));
     fflush($fh);
 }
+// Für die Anzeige oben «Angemeldet als Roger»: erster Buchstabe gross.
+function anzeigeName(string $name): string { return mb_strtoupper(mb_substr($name, 0, 1)) . mb_substr($name, 1); }
 function abdruck(string $wert): string { return hash('sha256', 'vku|' . $wert); }
 
 switch ($aktion) {
     case 'status':
         antwort(angemeldet()
-            ? ['ok' => true, 'angemeldet' => true, 'benutzer' => $_SESSION['benutzer'], 'token' => $_SESSION['token']]
+            ? ['ok' => true, 'angemeldet' => true, 'benutzer' => anzeigeName($_SESSION['benutzer']), 'token' => $_SESSION['token']]
             : ['ok' => true, 'angemeldet' => false]);
 
     case 'login':
@@ -117,6 +119,11 @@ switch ($aktion) {
             antwort(['ok' => false, 'fehler' => 'Zu viele Fehlversuche. Bitte 15 Minuten warten.'], 429);
         }
 
+        // Gross- und Kleinschreibung beim Benutzernamen egal (Dani, 20. Dezember 2026): «Roger» findet «roger».
+        foreach (array_keys($benutzer) as $schluessel) {
+            if (mb_strtolower((string) $schluessel) === mb_strtolower($name)) { $name = (string) $schluessel; break; }
+        }
+
         // Gibt es den Namen nicht, wird trotzdem gerechnet (Blindprüfung wie bei GuardOpS).
         // Sonst verriete die Antwortzeit, welche Namen es gibt.
         $hash = $benutzer[$name] ?? null;
@@ -136,7 +143,7 @@ switch ($aktion) {
         $_SESSION['benutzer'] = $name;
         $_SESSION['token'] = bin2hex(random_bytes(16));
         $_SESSION['zuletzt'] = time();
-        antwort(['ok' => true, 'benutzer' => $name, 'token' => $_SESSION['token']]);
+        antwort(['ok' => true, 'benutzer' => anzeigeName($name), 'token' => $_SESSION['token']]);
 
     case 'passwort':
         // Eigenes Passwort ändern. Das bisherige Passwort wird verlangt, sonst könnte jemand an einem offenen PC das Konto übernehmen.
