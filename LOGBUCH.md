@@ -57,6 +57,7 @@ Was wann geändert wurde, kompakt, mit Commit. Neueste Sitzung oben. Entscheide 
 | Fusszeile auf allen vier Seiten rechtsbündig: oben die Links, darunter «© 2027 Verkehrsschule Oberbaselbiet» und «Webseite erstellt von AVADAM». |
 | Kopf: «Verkehrsschule Oberbaselbiet» erscheint links, sobald man am grossen Titel vorbeigescrollt hat. Fuss: Logo links, bündig mit dem Schriftzug im Kopf. |
 | 23.12.2026 | Fotos der Fahrlehrer/innen-Karten quadratisch statt 4:3, damit mehr vom Portrait sichtbar ist (Dani); app.js?v=20261223b |
+| 23.12.2026 | Gruppenfoto-Fenster: oben kürzer weich (7 % statt 16 %) und Bildausschnitt höher, damit die Köpfe nicht verblassen (Dani) |
 | Gruppenfoto als Fenster mit weichem Übergang oben und unten, im Abschnitt Fahrlehrer/innen und vor den FAQ. |
 | Neue Portraits aller acht Fahrlehrer/innen (Fotos Adi, 20.12.), Bildausschnitt angepasst, runde Logo-Fotos auf das Gesicht ausgerichtet. |
 | Nothelfer: «Anmelden ↗» führt zu den Samaritern (Pretest und Buchung dort), ohne Plätze und Ampel. app.js?v=20261223. |
