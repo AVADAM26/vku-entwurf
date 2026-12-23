@@ -108,7 +108,7 @@
       var bloecke = kurse.map(function (k) {
         var liste = termine.filter(function (t) {
           return t.lokal === l.id && t.kurs === k.id && t.tage && t.tage.length && t.tage.slice().sort().pop() >= heute;
-        }).sort(function (a, b) { return a.tage.slice().sort()[0] < b.tage.slice().sort()[0] ? -1 : 1; }).slice(0, 3);
+        }).sort(function (a, b) { return a.tage.slice().sort()[0] < b.tage.slice().sort()[0] ? -1 : 1; }).slice(0, k.id === 'nothelfer' ? 6 : 3);
         var zeilen = liste.length ? liste.map(function (t) {
           var text = terminText(t);
           var wahl = k.name + ' · ' + l.name + ' · ' + text;
