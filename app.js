@@ -160,7 +160,7 @@
     liste = mischen(liste);
     ziel.innerHTML = liste.map(function (f) {
       var foto = f.foto
-        ? '<img src="' + esc(f.foto) + '" alt="' + esc(f.fotoalt || f.name) + '" loading="lazy" style="display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; object-position: ' + esc(f.fokus || '50% 50%') + '; background: var(--line)">'
+        ? '<img src="' + esc(f.foto) + '" alt="' + esc(f.fotoalt || f.name) + '" loading="lazy" style="display: block; width: 100%; aspect-ratio: 1 / 1; object-fit: cover; object-position: ' + esc(f.fokus || '50% 50%') + '; background: var(--line)">'
         : '<div style="aspect-ratio: 4 / 3; background: var(--soft); display: flex; align-items: center; justify-content: center; color: var(--muted); font-size: 14px">Foto folgt</div>';
       var link = f.link ? '<a href="' + esc(f.link) + '" target="_blank" rel="noopener" style="margin-top: 10px; font-size: 15px; font-weight: 600">' + esc(f.linktext || 'Zur Webseite') + ' ↗</a>' : '';
       return '<article style="background: var(--surface); border: 1px solid var(--line); border-radius: 20px; overflow: hidden; display: flex; flex-direction: column">' + foto +
