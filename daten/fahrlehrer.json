@@ -8,7 +8,7 @@
     "linktext": "Zu Facebook",
     "foto": "bilder/rahel-schaffner.jpg",
     "fotoalt": "Rahel Schaffner",
-    "fokus": "40% 50%"
+    "fokus": "50% 12%"
   },
   {
     "id": "ken-klauser",
@@ -19,7 +19,7 @@
     "linktext": "Zur Webseite",
     "foto": "bilder/ken-klauser.jpg",
     "fotoalt": "Ken Klauser",
-    "fokus": "50% 20%"
+    "fokus": "50% 12%"
   },
   {
     "id": "dominic-imhof",
@@ -30,7 +30,7 @@
     "linktext": "Zur Webseite",
     "foto": "bilder/dominic-imhof.jpg",
     "fotoalt": "Dominic Imhof",
-    "fokus": "50% 30%"
+    "fokus": "50% 12%"
   },
   {
     "id": "georg-schweingruber",
@@ -41,7 +41,7 @@
     "linktext": "Zur Webseite",
     "foto": "bilder/georg-schweingruber.jpg",
     "fotoalt": "Georg Schweingruber",
-    "fokus": "60% 30%"
+    "fokus": "50% 12%"
   },
   {
     "id": "christian-wuethrich",
@@ -52,7 +52,7 @@
     "linktext": "Zur Webseite",
     "foto": "bilder/christian-wuethrich.jpg",
     "fotoalt": "Christian Wüthrich",
-    "fokus": "64% 30%"
+    "fokus": "50% 12%"
   },
   {
     "id": "roger-schreiber",
@@ -63,7 +63,7 @@
     "linktext": "Zur Webseite",
     "foto": "bilder/roger-schreiber.jpg",
     "fotoalt": "Roger Schreiber",
-    "fokus": "50% 30%"
+    "fokus": "50% 12%"
   },
   {
     "id": "thomas-stuck",
@@ -74,7 +74,7 @@
     "linktext": "Zur Webseite",
     "foto": "bilder/thomas-stuck.jpg",
     "fotoalt": "Thomas Stuck",
-    "fokus": "76% 20%"
+    "fokus": "50% 12%"
   },
   {
     "id": "cornelia-zumbrunn",
@@ -84,7 +84,7 @@
     "link": "https://www.fahrschule-zumbrunn.ch/",
     "linktext": "Zur Webseite",
     "foto": "bilder/cornelia-zumbrunn.jpg",
-    "fotoalt": "Fahrschulauto von Cornelia Zumbrunn",
-    "fokus": "52% 50%"
+    "fotoalt": "Cornelia Zumbrunn",
+    "fokus": "50% 12%"
   }
 ]
