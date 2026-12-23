@@ -87,6 +87,7 @@
     });
   }
 
+  var SAMARITER = 'https://www.samariter-basel.ch/de/nothilfekurs-blended-learning';
   var PIN = '<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12z"></path><circle cx="12" cy="10" r="2.5"></circle></svg>';
 
   function renderLokale(lokale, kurse, termine) {
@@ -113,9 +114,15 @@
           var wahl = k.name + ' · ' + l.name + ' · ' + text;
           var frei = freiePlaetze(t);
           var voll = t.ausgebucht || (frei !== null && frei <= 0);
+          // Nothelfer: Anmeldung und Pretest laufen bei den Samaritern, nicht über unser Formular.
+          // Darum führt «Anmelden» dorthin, und Plätze zeigen wir nicht (Dani, 23. Dezember 2026).
+          var samariter = k.id === 'nothelfer';
+          if (samariter) { frei = null; voll = !!t.ausgebucht; }
           var knopf = voll
             ? '<span style="font-size: 14px; font-weight: 600; color: var(--muted); white-space: nowrap">Ausgebucht</span>'
-            : '<button type="button" class="pick" data-action="pick" data-kurs="' + esc(wahl) + '" data-termin="' + esc(t.id) + '">Anmelden</button>';
+            : samariter
+              ? '<a class="pick" href="' + SAMARITER + '" target="_blank" rel="noopener">Anmelden ↗</a>'
+              : '<button type="button" class="pick" data-action="pick" data-kurs="' + esc(wahl) + '" data-termin="' + esc(t.id) + '">Anmelden</button>';
           // Freie Plätze immer zeigen, sobald ein Maximum gesetzt ist, damit auch zwei Leute, die
           // zusammen kommen wollen, rechtzeitig sehen, ob es für beide reicht. Stufe nach Knappheit.
           var stufe = frei === 1 ? 'letzter' : frei <= 3 ? 'knapp' : 'ok';
