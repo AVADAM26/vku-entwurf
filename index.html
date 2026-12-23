@@ -103,6 +103,8 @@ a.pick{display:inline-flex;align-items:center;text-decoration:none}
 @media (min-width:768px){
   :is(p,li,dd):not(header *):not(footer *):not(nav *):not(form *){text-align:justify;-webkit-hyphens:auto;hyphens:auto;hyphenate-limit-chars:6 3 3}
 }
+.fenster{position:relative;overflow:hidden}
+.fenster img{display:block;width:100%;height:clamp(280px,52vw,640px);object-fit:cover;object-position:50% 38%;-webkit-mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%);mask-image:linear-gradient(to bottom,transparent 0,#000 16%,#000 84%,transparent 100%)}
 </style>
 </head>
 <body>
@@ -226,6 +228,7 @@ a.pick{display:inline-flex;align-items:center;text-decoration:none}
 </section>
 
 <section id="team" style="background: var(--soft); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line)">
+<div class="fenster"><picture><source media="(max-width: 700px)" srcset="bilder/gruppe-handy.webp"><img src="bilder/gruppe-1200.webp" srcset="bilder/gruppe-1200.webp 1200w, bilder/gruppe-2400.webp 2400w" sizes="100vw" width="2400" height="1200" alt="Die acht Fahrlehrer/innen der Verkehrsschule Oberbaselbiet" loading="lazy" decoding="async"></picture></div>
 <div style="max-width: 1200px; margin: 0 auto; padding: 96px 24px">
 <h2 class="serif" style="margin: 0 0 12px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Deine Fahrlehrer/innen.</h2>
 <p style="margin: 0 0 48px; font-size: 18px; color: var(--muted); max-width: 52ch"><span data-anzahl="fahrlehrer-wort">Acht</span> Fahrlehrer/innen aus der Region, ein gemeinsames Kursangebot.</p>
@@ -278,6 +281,7 @@ a.pick{display:inline-flex;align-items:center;text-decoration:none}
 </section>
 
 <section id="faq" style="background: var(--soft); border-top: 1px solid var(--line)">
+<div class="fenster"><picture><source media="(max-width: 700px)" srcset="bilder/gruppe-handy.webp"><img src="bilder/gruppe-1200.webp" srcset="bilder/gruppe-1200.webp 1200w, bilder/gruppe-2400.webp 2400w" sizes="100vw" width="2400" height="1200" alt="" loading="lazy" decoding="async"></picture></div>
 <div style="max-width: 860px; margin: 0 auto; padding: 96px 24px">
 <h2 class="serif" style="margin: 0 0 40px; font-size: clamp(34px, 4.6vw, 56px); line-height: 1.05">Häufige Fragen.</h2>
 <h3 style="margin: 0 0 8px; font-size: 13px; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase; color: var(--muted)">Der Weg zum Führerausweis</h3>
