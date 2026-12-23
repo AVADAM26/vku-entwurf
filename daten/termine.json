@@ -45,25 +45,11 @@
     "belegt": 4
   },
   {
-    "id": "t004",
+    "id": "t019",
     "lokal": "gelterkinden",
     "kurs": "nothelfer",
     "tage": [
-      "2026-11-06",
-      "2026-11-07"
-    ],
-    "zeit": "",
-    "ausgebucht": false,
-    "plaetze": 10,
-    "belegt": 7
-  },
-  {
-    "id": "t005",
-    "lokal": "gelterkinden",
-    "kurs": "nothelfer",
-    "tage": [
-      "2026-12-04",
-      "2026-12-05"
+      "2027-01-23"
     ],
     "zeit": "",
     "ausgebucht": false,
@@ -71,12 +57,59 @@
     "belegt": 0
   },
   {
-    "id": "t006",
+    "id": "t020",
     "lokal": "gelterkinden",
     "kurs": "nothelfer",
     "tage": [
-      "2027-01-08",
-      "2027-01-09"
+      "2027-02-27"
+    ],
+    "zeit": "",
+    "ausgebucht": false,
+    "plaetze": null,
+    "belegt": 0
+  },
+  {
+    "id": "t021",
+    "lokal": "gelterkinden",
+    "kurs": "nothelfer",
+    "tage": [
+      "2027-03-06"
+    ],
+    "zeit": "",
+    "ausgebucht": false,
+    "plaetze": null,
+    "belegt": 0
+  },
+  {
+    "id": "t022",
+    "lokal": "gelterkinden",
+    "kurs": "nothelfer",
+    "tage": [
+      "2027-04-17"
+    ],
+    "zeit": "",
+    "ausgebucht": false,
+    "plaetze": null,
+    "belegt": 0
+  },
+  {
+    "id": "t023",
+    "lokal": "gelterkinden",
+    "kurs": "nothelfer",
+    "tage": [
+      "2027-05-29"
+    ],
+    "zeit": "",
+    "ausgebucht": false,
+    "plaetze": null,
+    "belegt": 0
+  },
+  {
+    "id": "t024",
+    "lokal": "gelterkinden",
+    "kurs": "nothelfer",
+    "tage": [
+      "2027-06-19"
     ],
     "zeit": "",
     "ausgebucht": false,
@@ -129,45 +162,6 @@
     "belegt": 0
   },
   {
-    "id": "t010",
-    "lokal": "liestal",
-    "kurs": "nothelfer",
-    "tage": [
-      "2026-11-13",
-      "2026-11-14"
-    ],
-    "zeit": "",
-    "ausgebucht": false,
-    "plaetze": 10,
-    "belegt": 9
-  },
-  {
-    "id": "t011",
-    "lokal": "liestal",
-    "kurs": "nothelfer",
-    "tage": [
-      "2026-12-11",
-      "2026-12-12"
-    ],
-    "zeit": "",
-    "ausgebucht": false,
-    "plaetze": null,
-    "belegt": 0
-  },
-  {
-    "id": "t012",
-    "lokal": "liestal",
-    "kurs": "nothelfer",
-    "tage": [
-      "2027-01-15",
-      "2027-01-16"
-    ],
-    "zeit": "",
-    "ausgebucht": false,
-    "plaetze": null,
-    "belegt": 0
-  },
-  {
     "id": "t013",
     "lokal": "oberdorf",
     "kurs": "vku",
@@ -211,44 +205,5 @@
     "ausgebucht": false,
     "plaetze": 8,
     "belegt": 5
-  },
-  {
-    "id": "t016",
-    "lokal": "oberdorf",
-    "kurs": "nothelfer",
-    "tage": [
-      "2026-11-20",
-      "2026-11-21"
-    ],
-    "zeit": "",
-    "ausgebucht": false,
-    "plaetze": 10,
-    "belegt": 10
-  },
-  {
-    "id": "t017",
-    "lokal": "oberdorf",
-    "kurs": "nothelfer",
-    "tage": [
-      "2026-12-18",
-      "2026-12-19"
-    ],
-    "zeit": "",
-    "ausgebucht": false,
-    "plaetze": null,
-    "belegt": 0
-  },
-  {
-    "id": "t018",
-    "lokal": "oberdorf",
-    "kurs": "nothelfer",
-    "tage": [
-      "2027-01-22",
-      "2027-01-23"
-    ],
-    "zeit": "",
-    "ausgebucht": false,
-    "plaetze": null,
-    "belegt": 0
   }
 ]
